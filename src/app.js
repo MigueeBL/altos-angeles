@@ -44,7 +44,7 @@ function render(p){
   app.innerHTML=p=='menu'?menuHtml():p=='trabaja'?trabajaHtml():homeHtml();
   page=p;
   document.title={inicio:'Altos Ángeles | Rooftop en Progreso de Obregón',menu:'La carta | Altos Ángeles',trabaja:'Trabaja con nosotros | Altos Ángeles'}[p];
-  sync();tint();
+  sync();observe();tint();
 }
 function scrollTo(sub,p){
   if(!sub){window.scrollTo({top:0,behavior:'instant'});return}
@@ -121,6 +121,58 @@ function sendJob(f){
   ok.innerHTML=`<p class="okb">Abrimos WhatsApp con tu solicitud. Si no se abrió, <a href="${url}" target="_blank" rel="noopener">tócalo aquí</a>.</p>`;
   window.open(url,'_blank','noopener');
 }
+/* ---------- picker (contextual) ---------- */
+const NAMES={e:['Boletos','Cartelera','Cinta'],m:['Paneles','Pestañas','Mosaico'],p:['Con foto','Panorámica','Paquete']};
+const picker=$('.proto-picker'),hl=$('.proto-picker-highlight',picker),pitems=$$('.proto-picker-item:not(.proto-picker-replay)',picker);
+let ctx=null;const seen=new Set();let io;
+function moveHL(){const el=pitems[ctx?V[ctx]:0];if(!el||picker.hidden)return;hl.style.width=el.offsetWidth+'px';hl.style.transform=`translateX(${el.offsetLeft}px)`}
+function paint(){
+  if(!ctx){picker.hidden=true;return}
+  picker.hidden=false;
+  pitems.forEach((el,i)=>{el.textContent=NAMES[ctx][i];el.toggleAttribute('data-active',i==V[ctx]);i==V[ctx]?el.setAttribute('aria-current','true'):el.removeAttribute('aria-current')});
+  picker.setAttribute('aria-label','Variantes de '+{e:'eventos pasados',m:'la carta',p:'posadas'}[ctx]);
+  moveHL();
+}
+function observe(){
+  if(io)io.disconnect();seen.clear();ctx=null;paint();
+  io=new IntersectionObserver(es=>{
+    es.forEach(en=>en.isIntersecting?seen.add(en.target):seen.delete(en.target));
+    const a=[...seen].sort((x,y)=>x.getBoundingClientRect().top-y.getBoundingClientRect().top)[0];
+    const c=a?a.dataset.ctx:null;if(c!==ctx){ctx=c;paint()}
+  },{rootMargin:'-50% 0px -50% 0px'});
+  $$('[data-ctx]').forEach(el=>io.observe(el));
+}
+function mount(c){
+  const y=scrollY;
+  if(c=='e')$('#s-eventos').innerHTML=evInner(V.e);
+  else if(c=='p')$('#s-posadas').innerHTML=posInner(V.p);
+  else if(c=='m'){
+    if(page=='menu'){$('#s-menu').innerHTML=menuBodies[V.m]();}
+    else $('#s-carta').innerHTML=mpInner(V.m);
+  }
+  sync();window.scrollTo({top:y,behavior:'instant'});
+}
+function setActive(i){
+  if(!ctx||i<0||i>2)return;
+  V[ctx]=i;paint();
+  const u=new URL(location);u.searchParams.set(ctx,i+1);history.replaceState(null,'',u);
+  mount(ctx);
+}
+pitems.forEach((el,i)=>el.addEventListener('click',()=>setActive(i)));
+$('.proto-picker-replay').addEventListener('click',()=>ctx&&mount(ctx));
+addEventListener('resize',moveHL);
+document.addEventListener('keydown',e=>{
+  if(!ctx||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||e.target.isContentEditable)return;
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  const n=parseInt(e.key,10);
+  if(n>=1&&n<=3)setActive(n-1);
+  else if(e.key=='ArrowRight')setActive((V[ctx]+1)%3);
+  else if(e.key=='ArrowLeft')setActive((V[ctx]+2)%3);
+  else if(e.key=='r'||e.key=='R')mount(ctx);
+});
 /* ---------- arranque ---------- */
+const qp=new URLSearchParams(location.search);['e','m','p'].forEach(k=>{const v=parseInt(qp.get(k),10);if(v>=1&&v<=3)V[k]=v-1});
+const st=document.createElement('a');
 render(parse().page);
 requestAnimationFrame(()=>{const r=parse();if(r.sub)scrollTo(r.sub,r.page)});
+requestAnimationFrame(()=>requestAnimationFrame(()=>picker.setAttribute('data-ready','')));
