@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<meta name="theme-color" content="#F2EFE8">
+<title>Altos Ángeles | Rooftop en Progreso de Obregón</title>
+<link rel="icon" type="image/jpeg" href="images/logo.jpg">
+<link rel="preload" href="fonts/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/albert-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/albert-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Gloock';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/gloock-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Albert Sans';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/albert-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Albert Sans';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/albert-sans-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Albert Sans';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/albert-sans-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Albert Sans';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/albert-sans-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/unbounded-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/unbounded-latin-700-normal.woff2) format('woff2')}
+/* fuentes de respaldo con las medidas de Albert Sans, Unbounded y Gloock: al cargar las reales, el texto no se mueve */
+@font-face{font-family:'Albert Sans Fallback';font-weight:400;src:local("Arial"),local("ArialMT");size-adjust:102.62%;ascent-override:92.57%;descent-override:24.36%;line-gap-override:0.0%}
+@font-face{font-family:'Albert Sans Fallback';font-weight:500;src:local("Arial"),local("ArialMT");size-adjust:101.41%;ascent-override:93.68%;descent-override:24.65%;line-gap-override:0.0%}
+@font-face{font-family:'Albert Sans Fallback';font-weight:600;src:local("Arial Bold"),local("Arial-BoldMT");size-adjust:97.51%;ascent-override:97.43%;descent-override:25.64%;line-gap-override:0.0%}
+@font-face{font-family:'Albert Sans Fallback';font-weight:700;src:local("Arial Bold"),local("Arial-BoldMT");size-adjust:96.54%;ascent-override:98.4%;descent-override:25.9%;line-gap-override:0.0%}
+@font-face{font-family:'Unbounded Fallback';font-weight:500;src:local("Arial Bold"),local("Arial-BoldMT");size-adjust:131.8%;ascent-override:75.49%;descent-override:18.59%;line-gap-override:0.0%}
+@font-face{font-family:'Unbounded Fallback';font-weight:600;src:local("Arial Bold"),local("Arial-BoldMT");size-adjust:131.8%;ascent-override:75.49%;descent-override:18.59%;line-gap-override:0.0%}
+@font-face{font-family:'Unbounded Fallback';font-weight:700;src:local("Arial Bold"),local("Arial-BoldMT");size-adjust:133.3%;ascent-override:74.64%;descent-override:18.38%;line-gap-override:0.0%}
+@font-face{font-family:'Gloock Fallback';font-weight:400;src:local("Times New Roman"),local("TimesNewRomanPSMT");size-adjust:112.27%;ascent-override:86.84%;descent-override:20.04%;line-gap-override:0.0%}
+@font-face{font-family:'Gloock Logo Fallback';font-weight:400;src:local("Times New Roman"),local("TimesNewRomanPSMT");size-adjust:105.45%;ascent-override:92.46%;descent-override:21.34%;line-gap-override:0.0%}
+@font-face{font-family:'Gloock Hero Fallback';font-weight:400;src:local("Times New Roman"),local("TimesNewRomanPSMT");size-adjust:114.5%;ascent-override:85.15%;descent-override:19.65%;line-gap-override:0.0%}
+:root{--g:#173231;--gd:#0F2625;--gm:#2C4B48;--c:#F2EFE8;--k:#E8837C;--pk:#F6C9C4;--mist:#DCE5E1;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--g);-webkit-font-smoothing:antialiased}
+.app{font:400 17px/1.6 'Albert Sans','Albert Sans Fallback',system-ui,sans-serif;color:var(--g);background:var(--c);overflow-x:clip;--fc:#173231}
+.app :where(img){display:block;max-width:100%}
+.app :where(a){color:inherit}
+.app :where(p,h1,h2,h3,h4,ul,ol,figure){margin:0}
+.app :where(button){font:inherit;color:inherit}
+.app a:focus-visible,.app button:focus-visible,.app input:focus-visible,.app select:focus-visible,.app textarea:focus-visible,.app summary:focus-visible{outline:3px solid var(--fc);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.dsp{font-family:Gloock,'Gloock Fallback',Georgia,serif;font-weight:400;line-height:1;letter-spacing:-.01em}
+.ub{font-family:Unbounded,'Unbounded Fallback',system-ui,sans-serif;font-weight:600;letter-spacing:-.02em}
+.app h2.dsp{font-size:clamp(36px,5vw,68px);max-width:12em}
+.dk{--fc:#E8837C}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 26px;border-radius:999px;border:0;background:var(--ac,#E8837C);color:var(--acfg,#173231);font-weight:600;font-size:16px;line-height:1.2;font-family:inherit;text-decoration:none;cursor:pointer;transition:transform 160ms var(--ease),background-color 200ms ease-out}
+.btn:active{transform:scale(.97)}
+.btn.ol{background:transparent;color:inherit;border:2px solid currentColor}
+.btn.dkb{--ac:#173231;--acfg:#F2EFE8}
+.btn.cob{--ac:#E8837C;--acfg:#173231}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.app *,.app *::before,.app *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* ---- band: time-of-day theming ---- */
+.band{--bg:#F2EFE8;--fg:#173231;--ac:#E8837C;--acfg:#173231;--pn:#E8E3D6;--ln:rgba(23,50,49,.25);--fc:#173231;--tk:#173231;--tkfg:#F2EFE8;--p1:#173231;--p1f:#F2EFE8;--p2:#E8837C;--p2f:#173231;--p3:#DCE5E1;--p3f:#173231;background:var(--bg);color:var(--fg);transition:background-color 260ms var(--ease),color 260ms var(--ease)}
+.band[data-mood="1"]{--bg:#EE9A92;--ac:#173231;--acfg:#F2EFE8;--pn:rgba(255,255,255,.34);--ln:rgba(23,50,49,.3);--p2:#F2EFE8;--p3:#F6C9C4}
+.band[data-mood="2"]{--bg:#173231;--fg:#F2EFE8;--ac:#E8837C;--acfg:#173231;--pn:#21433F;--ln:rgba(242,239,232,.25);--fc:#E8837C;--tk:#F2EFE8;--tkfg:#173231;--p1:#F2EFE8;--p1f:#173231;--p3:#2C4B48;--p3f:#F2EFE8}
+.band :where(.nx,.sb,.tt){transition:background-color 260ms var(--ease),color 260ms var(--ease)}
+/* header */
+.hd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding-top:16px;padding-bottom:16px}
+.hd .lg{display:flex;align-items:center;gap:8px;text-decoration:none}
+.hd .lg img{width:68px;height:68px;margin:-10px 0 -10px -8px;border-radius:10px}
+.hd .lg span{font-size:26px;font-family:Gloock,'Gloock Logo Fallback',Georgia,serif}
+.hd nav{display:flex;flex-wrap:wrap;gap:0 10px;margin-left:auto}
+.hd nav a{display:inline-block;padding:12px 8px;text-decoration:none;font-weight:500;white-space:nowrap}
+.hd nav a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.hd>.btn{margin-left:auto;position:relative}
+.hd .badge{position:absolute;top:-6px;right:-6px;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:var(--fg);color:var(--bg);font-size:13px;font-weight:700;display:grid;place-items:center;line-height:1}
+@media(max-width:979px){.hd{gap:4px 8px}.hd .lg{gap:2px}.hd nav{order:3;flex:1 0 100%;margin:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.hd nav::-webkit-scrollbar{display:none}}
+/* hero */
+.hero{display:grid;grid-template-columns:1fr;gap:32px;padding-top:clamp(16px,3vw,48px);padding-bottom:clamp(56px,7vw,96px)}
+@media(min-width:980px){.hero{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}}
+.hero>*{animation:rise 280ms var(--ease) both}
+.hero>*:nth-child(2){animation-delay:60ms}
+.mc-stack{display:grid}
+.mc{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity 200ms ease-out,transform 240ms var(--ease),visibility 0s linear 200ms}
+.mc[data-on]{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.mc .dsp{font-size:clamp(46px,7.4vw,108px)}
+.mc p+p{font-size:clamp(18px,1.6vw,21px);max-width:26em;margin-top:18px}
+.tt{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:4px;margin:28px 0;max-width:460px;border-radius:999px;background:var(--pn)}
+.tt-ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:999px;background:var(--ac);transform:translateX(calc(var(--i,0)*100%));transition:transform 250ms var(--ease),background-color 260ms var(--ease)}
+.tt button{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:0;border-radius:999px;background:transparent;color:var(--fg);font-weight:600;font-size:15px;line-height:1;cursor:pointer;transition:color 200ms ease-out,transform 160ms var(--ease)}
+.tt button:active{transform:scale(.97)}
+.tt button[aria-checked="true"]{color:var(--acfg)}
+.tt svg{width:20px;height:20px;flex:none}
+.hph{position:relative;aspect-ratio:4/3;border-radius:28px;overflow:hidden}
+@media(min-width:980px){.hph{aspect-ratio:4/5}}
+.hph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 280ms ease-out}
+.hph img[data-on]{opacity:1}
+/* ---- eventos ---- */
+.sec{padding-top:clamp(56px,7vw,104px)}
+.ev{padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(48px,6vw,80px)}
+.nx{position:relative;display:grid;grid-template-columns:clamp(84px,11vw,150px) minmax(0,1fr);background:var(--pn);border-radius:28px;margin-top:clamp(28px,4vw,48px)}
+.nx::before,.nx::after{content:"";position:absolute;left:clamp(84px,11vw,150px);width:36px;height:36px;border-radius:50%;background:var(--bg);transform:translateX(-50%);transition:background-color 260ms var(--ease)}
+.nx::before{top:-18px}.nx::after{bottom:-18px}
+.nx-st{border-right:3px dashed var(--ln);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 6px;font-family:Unbounded,'Unbounded Fallback',system-ui,sans-serif;font-weight:600;line-height:1.1}
+.nx-st span{font-size:clamp(13px,1.3vw,17px)}
+.nx-st b{font-size:clamp(44px,6vw,88px);font-weight:700;letter-spacing:-.04em;line-height:1;margin:4px 0}
+.nx-mn{padding:clamp(24px,3.6vw,52px)}
+.nx-tag{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--ac);color:var(--acfg);font-weight:600;font-size:15px;line-height:1.2}
+.nx-mn h3{font-size:clamp(38px,5.6vw,80px);margin:16px 0 14px}
+.nx-mn>p{font-size:clamp(17px,1.5vw,20px);max-width:30em;margin-bottom:24px}
+.pst-h{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-top:clamp(40px,5vw,64px)}
+.pst-h h3{font-size:clamp(28px,3vw,40px)}
+.pst-h p{max-width:26em}
+/* A: boletos */
+.pa{margin-top:20px}
+.pa-ar{display:flex;gap:8px}
+.pa-ar button{width:48px;height:48px;border-radius:50%;border:2px solid currentColor;background:transparent;cursor:pointer;display:grid;place-items:center;transition:transform 160ms var(--ease),background-color 200ms}
+.pa-ar button:active{transform:scale(.95)}
+.pa-ar svg{width:20px;height:20px}
+.pa-t{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 4px 22px;margin:0 -4px;scrollbar-width:none}
+.pa-t::-webkit-scrollbar{display:none}
+.sb{flex:0 0 clamp(210px,22vw,262px);scroll-snap-align:start;background:var(--tk);color:var(--tkfg);border-radius:16px;padding:26px 30px;position:relative;min-height:140px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.sb::before,.sb::after{content:"";position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--bg);transform:translateY(-50%);transition:background-color 260ms var(--ease)}
+.sb::before{left:-11px}.sb::after{right:-11px}
+.sb b{font-family:Unbounded,'Unbounded Fallback',system-ui,sans-serif;font-weight:600;font-size:clamp(17px,1.6vw,21px);line-height:1.2;letter-spacing:-.01em}
+.sb small{font-size:14px;opacity:.8}
+/* B: cartelera */
+.pb{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:150px;gap:14px;margin-top:28px}
+@media(min-width:760px){.pb{grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(150px,14vw,190px);gap:16px}.pb>:nth-child(1){grid-column:span 5;grid-row:span 2}.pb>:nth-child(2){grid-column:span 4}.pb>:nth-child(3){grid-column:span 3}.pb>:nth-child(4){grid-column:span 7}.pb>:nth-child(5){grid-column:span 4}.pb>:nth-child(6){grid-column:span 5}.pb>:nth-child(7){grid-column:span 3}}
+.pb>div{border-radius:20px;padding:clamp(16px,1.8vw,26px);display:flex;flex-direction:column;justify-content:space-between;gap:10px;transform:rotate(var(--r,0deg));transition:transform 240ms var(--ease);background:var(--p1);color:var(--p1f);overflow:hidden}
+.pb>:nth-child(3n+2){background:var(--p2);color:var(--p2f);--r:1deg}
+.pb>:nth-child(3n+3){background:var(--p3);color:var(--p3f);--r:-1deg}
+.pb>:nth-child(3n+1){--r:-.6deg}
+@media(hover:hover) and (pointer:fine){.pb>div:hover{transform:rotate(0) translateY(-3px)}}
+.pb b{font-family:Gloock,'Gloock Fallback',Georgia,serif;font-weight:400;font-size:clamp(26px,3.2vw,50px);line-height:1}
+.pb>:nth-child(1) b{font-size:clamp(40px,5.2vw,78px)}
+.pb .st{align-self:flex-start;border:2px solid currentColor;border-radius:8px;padding:3px 10px;font-weight:700;font-size:13px;transform:rotate(-5deg);line-height:1.3}
+/* C: cinta */
+.pc{background:var(--tk);color:var(--tkfg);padding:26px 0;overflow:hidden;display:grid;gap:12px;margin-top:clamp(32px,4vw,52px);position:relative}
+.pc-r{display:flex;width:max-content;animation:mq 40s linear infinite}
+.pc-r:nth-of-type(2){animation-direction:reverse;animation-duration:52s}
+.pc[data-pause] .pc-r,.pc:focus-within .pc-r{animation-play-state:paused}
+@media(hover:hover) and (pointer:fine){.pc:hover .pc-r{animation-play-state:paused}}
+.pc-r span{font-family:Gloock,'Gloock Fallback',Georgia,serif;font-size:clamp(34px,4.6vw,64px);line-height:1.1;white-space:nowrap;padding:0 .35em;display:flex;align-items:center;gap:.7em}
+.pc-r span::after{content:"";width:.26em;height:.26em;border-radius:50%;background:#E8837C;flex:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.pc-r{width:auto;flex-wrap:wrap;justify-content:center}.pc-r[aria-hidden="true"]{display:none}[data-pause]{display:none}}
+.pc-note{display:none}
+
+/* titulares del hero: respaldo propio, sus tres frases miden un poco más que el promedio de Gloock */
+.mc .dsp{font-family:Gloock,'Gloock Hero Fallback',Georgia,serif}
+/* ---- shared rows & fields ---- */
+.mi{display:flex;align-items:baseline;gap:10px;padding:9px 0}
+.mi .nm{font-weight:600}
+.mi small{display:block;font-weight:400;font-size:14.5px;line-height:1.4;opacity:.78;margin-top:2px}
+.mi i{flex:1;min-width:14px;align-self:flex-start;margin-top:.85em;border-bottom:2px dotted currentColor;opacity:.35}
+.mi b{font-weight:600;white-space:nowrap}
+.mi .add{flex:none;align-self:center;width:44px;height:44px;margin:-8px -10px -8px -2px;border:0;border-radius:50%;background:transparent;cursor:pointer;display:grid;place-items:center}
+.mi .add::before{content:"+";width:30px;height:30px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-size:20px;line-height:1;font-weight:600;padding-bottom:2px;transition:background-color 160ms ease-out,color 160ms ease-out,transform 160ms var(--ease)}
+.mi .add:active::before{transform:scale(.9)}
+.mi .add[aria-pressed="true"]::before{content:"✓";background:var(--k);border-color:var(--k);color:#173231;font-size:16px;padding:0}
+.fld{display:grid;gap:8px;align-content:start}
+.fld>label,.fld>.lb{font-size:15px;font-weight:600}
+.f{width:100%;min-height:56px;padding:14px 16px;border-radius:14px;border:2px solid rgba(23,50,49,.35);background:#fff;color:#173231;font:inherit;transition:border-color 160ms ease-out,box-shadow 160ms ease-out}
+textarea.f{min-height:112px;resize:vertical}
+.f::placeholder{color:rgba(23,50,49,.62)}
+@media(hover:hover) and (pointer:fine){.f:hover{border-color:rgba(23,50,49,.6)}}
+.f:focus{border-color:#173231;box-shadow:0 0 0 4px rgba(232,131,124,.5)}
+.app .f:focus-visible{outline:none}
+.hn{font-size:14px;line-height:1.4;opacity:.8;margin-top:-2px}
+input[type=number].f{-moz-appearance:textfield;appearance:textfield}
+input[type=number].f::-webkit-inner-spin-button,input[type=number].f::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+/* la línea del error ya tiene su lugar reservado (22px de alto y -11px de margen arriba y abajo, así el espacio total no cambia): al aparecer el mensaje, el botón no baja */
+.er{font-size:14px;line-height:22px;font-weight:600;color:#9B2C22;min-height:22px;margin:-11px 0}
+.chs{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:48px;padding:8px 18px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;font-weight:600;font-size:15px;line-height:1.2;cursor:pointer;transition:background-color 160ms ease-out,color 160ms ease-out,transform 160ms var(--ease)}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed="true"]{background:var(--g);color:var(--c);border-color:var(--g)}
+.dk .chip[aria-pressed="true"]{background:var(--c);color:var(--g);border-color:var(--c)}
+@media(hover:hover) and (pointer:fine){.chip:hover:not([aria-pressed="true"]){background:rgba(127,127,127,.16)}}
+/* ---- menu preview ---- */
+.mhead{padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(28px,4vw,48px);display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 32px}
+.mhead p{max-width:28em;margin-top:14px}
+.m1-p{display:grid;grid-template-columns:1fr}
+@media(min-width:900px){.m1-p{grid-template-columns:1fr 1fr}.m1-p.rev .pic{order:2}}
+.m1-p .pic{position:relative;min-height:clamp(260px,40vw,520px)}
+.m1-p .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.m1-p .tx{padding:clamp(32px,5vw,80px) clamp(20px,5vw,72px);display:flex;flex-direction:column;justify-content:center;gap:4px}
+.m1-p .tx h3{font-size:clamp(32px,3.6vw,52px);margin-bottom:10px}
+.m1-p .tx .lk{margin-top:14px;font-weight:600}
+.m1-p.a{background:var(--gm);color:var(--c);--fc:#E8837C}
+.m1-p.b{background:var(--c);color:var(--g)}
+.m1-p.c{background:var(--gd);color:var(--c);--fc:#E8837C}
+.m1-p .tx .ft{font-size:15px;margin-top:10px;opacity:.85}
+.m-cta{background:var(--g);color:var(--c);padding:clamp(40px,5vw,72px) 0;--fc:#E8837C}
+.m-cta .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px}
+.m-cta h3{font-size:clamp(28px,3.4vw,46px);max-width:14em}
+.m-cta p{margin-top:8px;opacity:.85}
+/* M2 pestañas */
+.m2-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 14px;margin:0 -2px}
+.m2-tabs::-webkit-scrollbar{display:none}
+.m2-tabs .chip{flex:none}
+.m2-body{display:grid;grid-template-columns:1fr;background:var(--gm);color:var(--c);border-radius:clamp(24px,3vw,36px);overflow:hidden;--fc:#E8837C}
+@media(min-width:900px){.m2-body{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
+.m2-ph{position:relative;min-height:clamp(240px,34vw,520px)}
+.m2-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 260ms ease-out}
+.m2-ph img[data-on]{opacity:1}
+.m2-pn{padding:clamp(24px,4vw,56px)}
+.m2-pn:not([data-on]){display:none}
+.m2-pn h3{font-size:clamp(30px,3.4vw,48px);margin-bottom:6px}
+.m2-pn>p{opacity:.85;margin-bottom:10px}
+.m2-pn .btns{margin-top:18px}
+/* M3 mosaico */
+.m3{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:clamp(170px,44vw,230px);gap:12px;grid-auto-flow:dense}
+@media(min-width:900px){.m3{grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(200px,17vw,250px);gap:16px}.m3>:nth-child(1){grid-column:span 2;grid-row:span 2}.m3>:nth-child(2){grid-column:span 2}}
+@media(max-width:899px){.m3>:nth-child(1){grid-column:span 2}}
+.m3 a,.m3 .cta{position:relative;border-radius:24px;overflow:hidden;color:#F2EFE8;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(16px,2vw,28px);isolation:isolate;--fc:#E8837C}
+.m3 a img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 400ms var(--ease)}
+.m3 a::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,38,37,0) 35%,rgba(15,38,37,.88) 100%)}
+@media(hover:hover) and (pointer:fine){.m3 a:hover img{transform:scale(1.04)}}
+.m3 .nm{font-family:Gloock,'Gloock Fallback',Georgia,serif;font-size:clamp(26px,2.6vw,38px);line-height:1}
+.m3>:nth-child(1) .nm{font-size:clamp(38px,4.6vw,64px)}
+.m3 small{font-size:14.5px;margin-top:6px;opacity:.92}
+.m3 .cta{background:var(--k);color:var(--g);justify-content:space-between;text-decoration:none}
+.m3 .cta .dsp{font-size:clamp(26px,2.6vw,36px)}
+/* ---- dado ---- */
+.dado{background:var(--c);color:var(--g);padding:clamp(64px,8vw,112px) 0}
+.dado .intro{max-width:780px}
+.dado .intro p{font-size:19px;margin:24px 0 28px;max-width:32em}
+.dd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:36px 32px;margin-top:clamp(40px,5vw,64px)}
+.dd svg{width:88px;height:88px;display:block}
+.dd h3{font-family:Unbounded,'Unbounded Fallback',system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;font-size:clamp(18px,1.9vw,24px);line-height:1.2;margin:16px 0 8px}
+.dd>div{border-top:2px solid rgba(23,50,49,.2);padding-top:22px}
+/* ---- posadas ---- */
+.pos{background:var(--g);color:var(--c);padding:clamp(40px,5vw,80px) 0;--fc:#E8837C}
+.pcard{background:var(--c);color:var(--g);border-radius:clamp(24px,3vw,40px);--fc:#173231}
+.pcard h2{max-width:10em}
+.pcard .lead{font-size:18px;margin:20px 0 26px;max-width:30em}
+.pf{display:grid;gap:16px}
+.pf .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:16px}
+.p1{display:grid;grid-template-columns:1fr}
+@media(min-width:900px){.p1{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}}
+.p1 .l{padding:clamp(24px,4.4vw,72px)}
+.p1 .r{padding:14px}
+.p1 .r img{width:100%;height:100%;min-height:300px;aspect-ratio:4/3;object-fit:cover;border-radius:clamp(18px,2.4vw,30px)}
+@media(min-width:900px){.p1 .r img{aspect-ratio:auto}}
+.p2{position:relative;border-radius:clamp(24px,3vw,40px);overflow:hidden;color:var(--c);isolation:isolate;display:grid;grid-template-columns:1fr;gap:28px;padding:clamp(24px,4.4vw,64px);align-items:center}
+@media(min-width:900px){.p2{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);min-height:640px}}
+.p2>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.p2::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(15,38,37,.88) 0%,rgba(15,38,37,.55) 55%,rgba(15,38,37,.25) 100%)}
+@media(max-width:899px){.p2::before{background:linear-gradient(180deg,rgba(15,38,37,.85),rgba(15,38,37,.55))}}
+.p2 .lead{font-size:18px;margin:20px 0 0;max-width:28em}
+.p2 .pcard{padding:clamp(20px,2.6vw,36px);border-radius:28px}
+.p3 .top{aspect-ratio:16/6;min-height:180px;position:relative;border-radius:clamp(24px,3vw,40px) clamp(24px,3vw,40px) 0 0;overflow:hidden}
+.p3 .top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.p3 .bd{display:grid;grid-template-columns:1fr;gap:28px 56px;padding:clamp(24px,4vw,60px)}
+@media(min-width:900px){.p3 .bd{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
+.p3 .bdg{display:inline-flex;align-items:center;gap:10px;margin-top:6px;padding:10px 16px;border-radius:14px;background:var(--pk);font-weight:600}
+.p3 .pv{font-size:15px;line-height:1.45;padding:12px 14px;border-radius:12px;background:var(--mist)}
+/* ---- trabaja (sección) ---- */
+.tr{background:var(--c);color:var(--g);padding:clamp(64px,8vw,112px) 0}
+.tr .sub{font-size:18px;margin-top:20px;max-width:34em}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(28px,4vw,44px);align-items:stretch}
+.card{border-radius:28px;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column}
+.card.pk{background:var(--pk);color:var(--g)}
+.card.gn{background:var(--g);color:var(--c);--fc:#E8837C}
+.card h3{font-size:clamp(30px,3.2vw,44px)}
+.card>p{margin:10px 0 16px}
+.kv{padding:14px 0;border-top:2px solid rgba(23,50,49,.3)}
+.card.gn .kv{border-top-color:rgba(242,239,232,.3)}
+.kv b{display:block;font-family:Unbounded,'Unbounded Fallback',system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;font-size:clamp(18px,1.8vw,23px);line-height:1.2;margin-bottom:2px}
+.card.gn .kv b{color:#E8837C}
+.card .btn{margin-top:auto;align-self:flex-start}
+.card .kv:last-of-type{margin-bottom:22px}
+/* ---- reserva ---- */
+.rs{background:var(--g);color:var(--c);padding:clamp(56px,7vw,104px) 0;--fc:#E8837C}
+.rs-g{display:grid;grid-template-columns:1fr;gap:32px;align-items:start}
+@media(min-width:980px){.rs-g{grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:48px}.rs-g>div:nth-child(2){position:sticky;top:24px}}
+.rs h2{max-width:11em}
+.rs .lead{font-size:clamp(18px,1.6vw,21px);max-width:28em;margin:18px 0 28px}
+.bld{background:var(--c);color:var(--g);border-radius:28px;padding:clamp(20px,3vw,36px);display:grid;gap:24px;--fc:#173231}
+.bld fieldset{border:0;margin:0;padding:0;min-width:0}
+.bld legend{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;margin-bottom:12px;padding:0}
+.bld legend em{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--g);color:var(--c);font-weight:700;font-size:14px;line-height:1;font-style:normal}
+.stp{display:inline-flex;align-items:center;gap:8px}
+.stp button{width:52px;height:52px;border-radius:50%;border:2px solid var(--g);background:transparent;color:var(--g);font-weight:700;font-size:24px;line-height:1;cursor:pointer;transition:transform 160ms var(--ease),opacity 160ms}
+.stp button:active{transform:scale(.94)}
+.stp button:disabled{opacity:.35;cursor:default}
+.stp output{min-width:64px;text-align:center;font-weight:700;font-size:28px}
+.note{font-size:15px;line-height:1.45;padding:12px 14px;border-radius:12px;background:#DCE5E1}
+.ph{width:min(100%,360px);margin:0 auto;border-radius:40px;border:10px solid #0F2625;background:#E7E2D6;color:var(--g);overflow:hidden;display:flex;flex-direction:column}
+.ph-h{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--gm);color:var(--c)}
+.ph-h img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.ph-h b{display:block;font-size:16px;line-height:1.2}
+.ph-h span{font-size:13px;opacity:.85}
+.ph-b{padding:22px 14px;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
+.bub{align-self:flex-end;max-width:88%;padding:12px 14px;border-radius:18px 18px 4px 18px;background:var(--g);color:var(--c);font-weight:500;font-size:16px;line-height:1.45}
+.hint{text-align:center;font-size:13px;opacity:.75;padding:0 12px 14px}
+.sel{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.sel button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 8px 4px 14px;border-radius:999px;border:2px solid var(--g);background:transparent;font-weight:600;font-size:14.5px;cursor:pointer}
+.sel button::after{content:"×";font-size:20px;line-height:1}
+/* ---- footer ---- */
+.fo{background:var(--gd);color:var(--c);--fc:#E8837C}
+.fo .w{padding-top:clamp(56px,7vw,88px);padding-bottom:32px}
+.fo .fx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:32px 48px}
+.fo h3{font-family:Unbounded,'Unbounded Fallback',system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;font-size:clamp(18px,1.9vw,24px);line-height:1.2;margin-bottom:12px}
+.socs{display:grid;gap:8px;justify-items:start}
+.soc-r{display:inline-flex;align-items:center;gap:14px;min-height:56px;text-decoration:none;font-weight:600;font-size:18px}
+.soc{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--c);color:var(--g);transition:background-color 160ms ease-out,transform 160ms var(--ease)}
+.soc svg{width:25px;height:25px;fill:currentColor}
+.soc-r:active .soc{transform:scale(.95)}
+.soc-r:focus-visible{border-radius:999px}
+@media(hover:hover) and (pointer:fine){.soc-r:hover .soc{background:#E8837C}.soc-r:hover>span:last-child{text-decoration:underline;text-underline-offset:4px}}
+.fo .cp{margin-top:clamp(40px,5vw,64px);font-size:14px;opacity:.8}
+/* ---- menú completo ---- */
+.mt{padding-top:clamp(24px,4vw,56px);padding-bottom:clamp(48px,6vw,88px);display:grid;grid-template-columns:1fr;gap:32px;align-items:center}
+@media(min-width:900px){.mt{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px}}
+.mt h1{font-size:clamp(46px,7vw,100px)}
+.mt p{font-size:clamp(18px,1.6vw,21px);max-width:28em;margin-top:18px}
+.mt .tip{display:inline-flex;gap:10px;align-items:center;margin-top:18px;padding:10px 16px;border-radius:14px;background:var(--pn);font-size:15px;max-width:34em}
+.mt .pic{aspect-ratio:4/3;border-radius:28px;overflow:hidden}
+.mt .pic img{width:100%;height:100%;object-fit:cover}
+.mnav{position:sticky;top:0;z-index:30;background:var(--c);color:var(--g);border-bottom:1px solid rgba(23,50,49,.2)}
+.mnav .w{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.mnav .w::-webkit-scrollbar{display:none}
+.mnav a,.mnav button{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--g);background:transparent;color:var(--g);text-decoration:none;font-weight:600;font-size:15px;cursor:pointer;transition:background-color 160ms ease-out,color 160ms ease-out}
+.mnav a[aria-current="true"],.mnav button[aria-selected="true"]{background:var(--g);color:var(--c)}
+.gb{margin-bottom:26px;break-inside:avoid}
+.gb h4{font-family:Gloock,'Gloock Fallback',Georgia,serif;font-weight:400;font-size:clamp(24px,2.2vw,30px);line-height:1.1;padding-bottom:8px;margin-bottom:4px;border-bottom:1px solid currentColor;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.gb h4 small{font-family:'Albert Sans','Albert Sans Fallback',system-ui,sans-serif;font-size:14px;opacity:.8}
+.cnote{font-size:15px;opacity:.88;margin-bottom:14px}
+.cs{padding:clamp(40px,5vw,72px) 0;scroll-margin-top:64px}
+.cs.a{background:var(--gm);color:var(--c);--fc:#E8837C}
+.cs.b{background:var(--c);color:var(--g)}
+.cs.c{background:var(--gd);color:var(--c);--fc:#E8837C}
+.cs-h{margin-bottom:clamp(24px,3vw,40px)}
+.cs-h h2{font-size:clamp(40px,5.4vw,76px)}
+.gg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px clamp(28px,4vw,56px);align-items:start}
+.mfoot{background:var(--g);color:var(--c);padding:clamp(40px,5vw,72px) 0;--fc:#E8837C}
+.mfoot .w{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.mfoot h3{font-size:clamp(28px,3.4vw,46px);max-width:14em}
+.mfoot p{margin-top:8px;opacity:.85;max-width:32em}
+.gg2{display:grid;grid-template-columns:1fr;gap:12px clamp(32px,4vw,52px);align-items:stretch}
+@media(min-width:720px){.gg2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1150px){.gg2{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.gg2>.gb{display:flex;flex-direction:column}
+.tile{position:relative;overflow:hidden;border-radius:22px;background:rgba(127,127,127,.22);min-height:200px}
+.tile img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--x,50%) var(--y,50%);transform:scale(var(--s,1));transform-origin:var(--x,50%) var(--y,50%)}
+.gb>.tile{flex:1 1 auto;margin-top:12px;min-height:190px}
+.gg2>.tile{margin-bottom:26px;min-height:240px}
+@media(min-width:1150px){.gg2>.tile.w2{grid-column:span 2}}
+@media(max-width:719px){.gb>.tile:not(.k){display:none}.gb>.tile.k{flex:none;min-height:0;aspect-ratio:16/10}.gg2>.tile{display:none}}
+.bt{display:grid;grid-template-columns:1fr;gap:0 clamp(32px,4vw,52px)}
+@media(min-width:900px){.bt{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);align-items:stretch}}
+.bt-l,.bt-r{display:flex;flex-direction:column}
+.bt-ls{display:grid;grid-template-columns:1fr;gap:0 clamp(32px,4vw,52px)}
+@media(min-width:640px){.bt-ls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bt-r>.tile{flex:1 1 auto;min-height:260px;margin-bottom:26px}
+@media(max-width:899px){.bt-r>.tile{flex:none;min-height:0;aspect-ratio:16/10}}
+.sp{display:grid;grid-template-columns:1fr;gap:28px}
+@media(min-width:900px){.sp{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,5vw,72px);align-items:stretch}.sp.l>.tile{order:-1}.sp>.tile{min-height:380px}}
+@media(max-width:899px){.sp>.tile{order:-1;min-height:0;aspect-ratio:16/10}}
+.sp-l .gb{margin-bottom:0}
+/* M2 página */
+.m2p{display:grid;grid-template-columns:1fr;gap:24px;padding-top:28px;padding-bottom:clamp(48px,6vw,88px)}
+@media(min-width:960px){.m2p{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}.m2p .stk{position:sticky;top:88px}}
+.m2p .pic{position:relative;aspect-ratio:4/3;border-radius:28px;overflow:hidden}
+@media(min-width:960px){.m2p .pic{aspect-ratio:4/5}}
+.m2p .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 260ms ease-out}
+.m2p .pic img[data-on]{opacity:1}
+.m2p .pn:not([data-on]){display:none}
+.m2p .pn h2{font-size:clamp(38px,4.6vw,64px);margin-bottom:8px}
+.m2p .gg{margin-top:20px}
+/* M3 página */
+.m3p{display:grid;grid-template-columns:1fr;gap:20px;align-items:start;padding-top:36px;padding-bottom:clamp(48px,6vw,88px)}
+@media(min-width:900px){.m3p{grid-template-columns:1fr 1fr;gap:24px}}
+.m3p>details{border-radius:28px;overflow:hidden;scroll-margin-top:64px}
+.m3p summary{list-style:none;cursor:pointer;position:relative;aspect-ratio:16/8;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(16px,2.4vw,28px);color:#F2EFE8}
+.m3p summary::-webkit-details-marker{display:none}
+.m3p summary img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.m3p summary::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,38,37,0) 30%,rgba(15,38,37,.85) 100%)}
+.m3p summary .dsp{font-size:clamp(34px,3.6vw,52px)}
+.m3p summary small{font-size:14.5px;margin-top:6px}
+.m3p summary i{position:absolute;right:clamp(14px,2vw,24px);top:clamp(14px,2vw,24px);width:44px;height:44px;border-radius:50%;background:#F2EFE8;display:grid;place-items:center}
+.m3p summary i::before{content:"+";color:#173231;font-size:26px;line-height:1;font-style:normal;padding-bottom:2px}
+.m3p details[open] summary i::before{content:"−"}
+.m3p summary:focus-visible{outline:3px solid #E8837C;outline-offset:-3px}
+.m3p .bd{padding:clamp(20px,3vw,36px)}
+.m3p .t1{background:var(--gm);color:var(--c);--fc:#E8837C}
+.m3p .t2{background:#E8E3D6;color:var(--g)}
+.m3p .t3{background:var(--gd);color:var(--c);--fc:#E8837C}
+.m3p .t4{background:var(--pk);color:var(--g)}
+/* ---- trabaja (página) ---- */
+.tp-h{padding-top:clamp(24px,4vw,56px);padding-bottom:clamp(40px,5vw,72px)}
+.tp-h h1{font-size:clamp(46px,7vw,100px);max-width:11em}
+.tp-h p{font-size:clamp(18px,1.6vw,21px);max-width:30em;margin:20px 0 24px}
+.tp-h .chip{text-decoration:none;display:inline-flex;align-items:center}
+.tp{padding:clamp(56px,7vw,96px) 0;scroll-margin-top:16px}
+.tp.a{background:var(--c);color:var(--g)}
+.tp.b{background:var(--g);color:var(--c);--fc:#E8837C}
+.tp-g{display:grid;grid-template-columns:1fr;gap:40px clamp(32px,5vw,72px);align-items:start}
+@media(min-width:980px){.tp-g{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}.tp-g>div:first-child{position:sticky;top:24px}}
+.tp h2{font-size:clamp(40px,5vw,68px)}
+.tp .lead{font-size:18px;margin:16px 0 20px;max-width:28em}
+.tp .kv{border-top-color:rgba(127,127,127,.4)}
+.tp.b .kv b{color:#E8837C}
+.steps{list-style:none;padding:0;display:grid;gap:12px;margin-top:10px}
+.steps li{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start}
+.steps li::before{counter-increment:s;content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--k);color:#173231;font-weight:700;display:grid;place-items:center;font-size:15px}
+.steps{counter-reset:s}
+.fcard{background:#fff;color:var(--g);border-radius:28px;padding:clamp(20px,3vw,40px);--fc:#173231}
+.fcard .f{background:var(--c)}
+.fcard form{display:grid;gap:22px}
+.fcard .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:24px 18px;align-items:start}
+.fcard fieldset{border:0;margin:0;padding:0;min-width:0}
+.fcard legend{font-size:15px;font-weight:600;padding:0;margin-bottom:10px}
+.rd{position:relative;display:inline-flex}
+.rd input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.rd span{display:inline-flex;align-items:center;min-height:48px;padding:8px 18px;border-radius:999px;border:2px solid rgba(23,50,49,.4);font-weight:600;font-size:15px;line-height:1.2;transition:background-color 160ms ease-out,color 160ms ease-out,border-color 160ms}
+.rd input:checked+span{background:var(--g);border-color:var(--g);color:var(--c)}
+.rd input:focus-visible+span{outline:3px solid #173231;outline-offset:3px}
+@media(hover:hover) and (pointer:fine){.rd:hover input:not(:checked)+span{border-color:var(--g)}}
+.up{display:grid;gap:4px;justify-items:start;padding:18px 20px;border:2px dashed rgba(23,50,49,.45);border-radius:16px;cursor:pointer;position:relative;background:var(--c)}
+.up input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.up b{font-size:16px}
+.up:focus-within{outline:3px solid #173231;outline-offset:3px}
+.ck{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;cursor:pointer;font-size:15px}
+.ck input{width:28px;height:28px;margin:0;accent-color:#173231;cursor:pointer}
+.okb{padding:14px 16px;border-radius:14px;background:var(--mist);font-size:15px}
+.okb a{font-weight:700}
+/* ---- embajadoras: beneficios, cómo participar y preguntas frecuentes ---- */
+.emb-more{margin-top:clamp(56px,7vw,96px)}
+.em-in{border-top:1px solid rgba(242,239,232,.28);padding-top:clamp(40px,5vw,64px);display:grid;gap:clamp(36px,4vw,56px)}
+.em-cols{display:grid;grid-template-columns:1fr;gap:36px clamp(32px,5vw,72px)}
+@media(min-width:820px){.em-cols{grid-template-columns:1fr 1fr}}
+.emb-more h3.dsp{font-size:clamp(28px,3vw,40px);color:#E8837C;margin-bottom:18px;max-width:14em}
+.ck-l{list-style:none;padding:0;display:grid;gap:14px}
+.ck-l li{display:grid;grid-template-columns:28px 1fr;gap:14px;align-items:start}
+.ck-l svg{width:28px;height:28px;padding:5px;border-radius:50%;background:#E8837C;fill:none;stroke:#173231;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;margin-top:0}
+.imp{display:grid;grid-template-columns:28px 1fr;gap:16px;align-items:start;padding:20px 22px;border-radius:20px;background:#21433F;max-width:46em}
+.lk2{width:28px;height:28px;fill:none;stroke:#E8837C;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.faq{max-width:46em}
+.faq details{border-top:1px solid rgba(242,239,232,.28)}
+.faq details:last-of-type{border-bottom:1px solid rgba(242,239,232,.28)}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:12px 0;font-weight:600;font-size:18px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:11px;height:11px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg) translate(-3px,-3px);transition:transform 200ms var(--ease)}
+.faq details[open] summary i{transform:rotate(-135deg) translate(-3px,-3px)}
+.faq details p{padding:0 0 20px;max-width:38em;opacity:.92}
+/* ---- selección de carta (pill) ---- */
+.pill{position:fixed;right:16px;bottom:24px;z-index:2147483000;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:999px;background:#F2EFE8;color:#173231;border:2px solid #173231;font:600 15px/1.2 'Albert Sans','Albert Sans Fallback',system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform 240ms var(--ease),opacity 240ms ease-out,display 240ms allow-discrete}
+.pill[hidden]{display:none;opacity:0;transform:translateY(16px);transition-duration:160ms}
+@starting-style{.pill{opacity:0;transform:translateY(16px)}}
+.pill:active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){.pill:hover{background:#E8E3D6}}
+
+/* ---------- movimiento puntual: cosas que antes aparecían de golpe ---------- */
+@keyframes fade{from{opacity:0}}
+:root{interpolate-size:allow-keywords}
+/* cambio de página: solo opacidad (Inicio ya tiene su propia entrada en .hero) */
+#app>*:not(.band){animation:fade 180ms ease-out backwards}
+/* preguntas frecuentes y paneles del Mosaico: la respuesta crece junto con la flecha */
+.faq details::details-content,.m3p>details::details-content{block-size:0;overflow:clip;transition:block-size 240ms var(--ease),content-visibility 240ms allow-discrete}
+.m3p>details::details-content{transition-duration:320ms}
+.faq details[open]::details-content,.m3p>details[open]::details-content{block-size:auto}
+/* "Lo que quieres probar": se despliega sin empujar el formulario de golpe */
+.rv{display:grid;grid-template-rows:0fr;transition:grid-template-rows 240ms var(--ease)}
+.rv[data-open]{grid-template-rows:1fr}
+/* cerrado, la fila vacía aún cuenta un hueco del grid: la nota de abajo lo compensa */
+.bld .note{transition:margin-top 240ms var(--ease)}
+.rv:not([data-open])+.note{margin-top:-24px}
+.rvi{min-height:0;overflow:hidden;opacity:0;visibility:hidden;transition:opacity 200ms ease-out,visibility 0s linear 240ms}
+.rv[data-open] .rvi{opacity:1;visibility:visible;transition-delay:0s}
+.rvi .sel button:focus-visible{outline-offset:-4px}
+/* confirmación de envío */
+.okb{transition:opacity 220ms ease-out,transform 220ms var(--ease)}
+@starting-style{.okb{opacity:0;transform:translateY(6px)}}
+/* panel de la carta en Pestañas: el texto acompaña al fundido de la foto */
+.m2-pn,.m2p .pn{transition:opacity 140ms ease-out}
+@starting-style{.m2-pn,.m2p .pn{opacity:0}}
+/* movimiento reducido: sin desplazamientos, solo fundidos cortos */
+@media(prefers-reduced-motion:reduce){
+.pill{transition-duration:120ms}.pill[hidden]{transform:none;transition-duration:120ms}
+@starting-style{.pill{transform:none}}
+.app>*:not(.band){animation:fade 120ms ease-out backwards!important}
+.faq details::details-content,.m3p>details::details-content{block-size:auto;opacity:0;transition:opacity 120ms ease-out,content-visibility 120ms allow-discrete}
+.faq details[open]::details-content,.m3p>details[open]::details-content{opacity:1}
+.app .rv,.app .bld .note{transition:none!important}
+.app .rvi{transition:opacity 120ms ease-out,visibility 0s linear 120ms!important}
+.app .rv[data-open] .rvi{transition-delay:0s!important}
+.app .okb{transition:opacity 120ms ease-out!important}
+@starting-style{.okb{transform:none}}
+.app .m2-pn,.app .m2p .pn{transition:opacity 100ms ease-out!important}
+}
+
+/* ---------- móvil: que se sienta como app y no como página ---------- */
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+button,a,summary,label,.up,.chip{touch-action:manipulation}
+button,summary,.btn,.pill,.mnav a,.hd nav a{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.pa-t,.m2-tabs,.mnav .w,.hd nav{overscroll-behavior-x:contain}
+/* al quitar el resaltado gris del navegador, estos controles necesitan su propio feedback al presionar */
+.hd nav a:active,.mnav a:active,.mnav button:active,summary:active,.rd:active span,.up:active{opacity:.7}
+.m3p summary:active{opacity:.88}
+/* Pausar / Reanudar: mismo ancho para que el botón no cambie de tamaño al tocarlo */
+[data-pause]{min-width:112px}
+
+</style>
+</head>
+<body>
+<div id="app" class="app"></div>
+<a class="pill" id="pill" href="#/inicio/reserva" hidden><span>Mi carta (<span id="pill-n">0</span>) · Ir a reservar</span></a>
+<script>
+const MENU=[{"id":"cocteleria","name":"Coctelería","note":"","groups":[{"name":"Vodka","note":"","items":[{"id":"cocteleria:pornstar-martini","n":"Pornstar Martini","d":"Maracuyá, jugo de limón, sirope, clara","p":"$75"},{"id":"cocteleria:espresso-martini","n":"Espresso Martini","d":"Espresso, licor de café, sirope","p":"$85"},{"id":"cocteleria:chocolate-martini","n":"Chocolate Martini","d":"Cacao, licor de café, sirope, crema","p":"$75"},{"id":"cocteleria:cranberry-martini","n":"Cranberry Martini","d":"Jugo de arándano, jugo de limón, sirope, licor de naranja","p":"$85"},{"id":"cocteleria:tamarindo-solar","n":"Tamarindo Solar","d":"Vodka de tamarindo, jugo de naranja, Tajín, mineral","p":"$75"},{"id":"cocteleria:nebula-de-arandano","n":"Nébula de Arándano","d":"Jugo de arándano, limón, sirope, mineral","p":"$65"},{"id":"cocteleria:moscow-mule","n":"Moscow Mule","d":"Coulis de jengibre, limón, menta, Ginger Ale","p":"$90"}]},{"name":"Tequila","note":"","items":[{"id":"cocteleria:margarita-black","n":"Margarita Black","d":"Jugo de limón, Controy, miel de agave, carbón activado","p":"$109"},{"id":"cocteleria:margarita-clasica","n":"Margarita Clásica","d":"Jugo de limón, Controy, sirope","p":"$85"},{"id":"cocteleria:margarita-pepino","n":"Margarita Pepino","d":"Jugo de limón, Controy, sirope, pepino","p":"$95"},{"id":"cocteleria:margarita-jamaica","n":"Margarita Jamaica","d":"Jugo de limón, Controy, jamaica, sirope","p":"$89"},{"id":"cocteleria:margarita-mango","n":"Margarita Mango","d":"Jugo de limón, Controy, mango, sirope","p":"$89"},{"id":"cocteleria:margarita-guayaba","n":"Margarita Guayaba","d":"Jugo de limón, Controy, guayaba, sirope","p":"$89"},{"id":"cocteleria:margarita-aperol","n":"Margarita Aperol","d":"Jugo de limón, aperol, sirope","p":"$99"},{"id":"cocteleria:mexican-mule","n":"Mexican Mule","d":"Coulis de jengibre, limón, menta, Ginger Ale","p":"$90"},{"id":"cocteleria:paloma","n":"Paloma","d":"Jugo de limón, sal, squirt, mineral","p":"$75"}]},{"name":"Mezcal","note":"","items":[{"id":"cocteleria:negroni-del-mezcal","n":"Negroni del Mezcal","d":"400 conejos, Campari, Cinzano Rosso","p":"$195"},{"id":"cocteleria:meteorito-dorado","n":"Meteorito Dorado","d":"400 conejos, maracuyá, miel de agave, mineral","p":"$139"},{"id":"cocteleria:rayo-celestial","n":"Rayo Celestial","d":"400 conejos, coulis de jamaica-guayaba rosa","p":"$139"},{"id":"cocteleria:arriba-oaxaca","n":"Arriba Oaxaca","d":"Jugo de piña, limón, licor de naranja, jarabe","p":"$89"},{"id":"cocteleria:mezcalita-jamaica","n":"Mezcalita Jamaica","d":"Jamaica, limón, sirope, mineral","p":"$79"},{"id":"cocteleria:mezcalita-maracuya","n":"Mezcalita Maracuyá","d":"Maracuyá, limón, sirope, mineral","p":"$79"}]},{"name":"Ron","note":"","items":[{"id":"cocteleria:quemadita","n":"Quemadita","d":"Coca-Cola, mineral, limón, sal","p":"$75"},{"id":"cocteleria:mojito-black","n":"Mojito Black","d":"Limón, menta, sirope, Sprite, carbón activado","p":"$75"},{"id":"cocteleria:mojito-clasico","n":"Mojito Clásico","d":"Limón, menta, sirope, Sprite","p":"$75"},{"id":"cocteleria:mojito-frutos-rojos","n":"Mojito Frutos Rojos","d":"Frutos rojos, limón, menta, granadina, Sprite","p":"$75"},{"id":"cocteleria:mojito-maracuya","n":"Mojito Maracuyá","d":"Maracuyá, limón, menta, sirope, Sprite","p":"$75"},{"id":"cocteleria:mojito-azul","n":"Mojito Azul","d":"Curaçao, limón, menta, Sprite","p":"$75"},{"id":"cocteleria:pina-colada","n":"Piña Colada","d":"Jugo de piña, crema de coco, leche","p":"$90"}]},{"name":"Whisky","note":"","items":[{"id":"cocteleria:whisky-a-las-rocas","n":"Whisky a las Rocas","d":"","p":"$85"},{"id":"cocteleria:apple-whis","n":"Apple Whis","d":"Jugo de manzana, jugo de limón, mineral","p":"$75"},{"id":"cocteleria:whisky-coca-cola","n":"Whisky & Coca-cola","d":"","p":"$75"},{"id":"cocteleria:whiskey-ginger-ale","n":"Whiskey & Ginger Ale","d":"","p":"$75"}]},{"name":"Ginebra","note":"","items":[{"id":"cocteleria:gin-tonic","n":"Gin Tonic","d":"","p":"$99"},{"id":"cocteleria:gin-fresa","n":"Gin Fresa","d":"","p":"$99"},{"id":"cocteleria:gin-pepino","n":"Gin Pepino","d":"","p":"$99"},{"id":"cocteleria:gin-naranja","n":"Gin Naranja","d":"","p":"$99"},{"id":"cocteleria:tom-collins","n":"Tom Collins","d":"Jugo de limón, sirope, mineral","p":"$99"},{"id":"cocteleria:negroni","n":"Negroni","d":"Ginebra, Campari, Cinzano Rosso","p":"$150"}]},{"name":"Licor 43","note":"","items":[{"id":"cocteleria:carajillo","n":"Carajillo","d":"Licor 43, espresso","p":"$129"},{"id":"cocteleria:carajillo-cream","n":"Carajillo Cream","d":"Licor 43, espresso, crema","p":"$129"}]},{"name":"Especiales","note":"","items":[{"id":"cocteleria:medellin","n":"Medellín","d":"Bacardí Añejo, Aperol, jugo de limón, jugo de piña","p":"$109"},{"id":"cocteleria:pink-angel","n":"Pink Ángel","d":"Ron blanco, sperry’s, cereza, crema","p":"$95"},{"id":"cocteleria:aperol-spritz","n":"Aperol Spritz","d":"Aperol, vino Cinzano, mineral","p":"$139"},{"id":"cocteleria:perlas-negras","n":"Perlas Negras","d":"Volt Blue, Jägermeister","p":"$79"},{"id":"cocteleria:llego-el-moreno","n":"Llegó el Moreno","d":"Bacardí Añejo, Jägermeister, jugo de limón, Ginger Ale","p":"$109"}]},{"name":"Cocteles fuertes","note":"","items":[{"id":"cocteleria:long-island","n":"Long Island","d":"Vodka, tequila blanco, ginebra, ron blanco, licor de naranja, jugo de limón, sirope, Coca-Cola","p":"$85"},{"id":"cocteleria:long-beach","n":"Long Beach","d":"Vodka, tequila blanco, ginebra, ron blanco, licor de naranja, jugo de limón, sirope, jugo de arándano","p":"$85"},{"id":"cocteleria:adios-madre","n":"Adiós Madre","d":"Vodka, tequila blanco, ginebra, ron blanco, jugo de limón, Sprite, curaçao","p":"$85"}]}]},{"id":"alimentos","name":"Alimentos","note":"","groups":[{"name":"Entradas","note":"","items":[{"id":"alimentos:gyozas","n":"Gyozas","d":"6 piezas","p":"$130"},{"id":"alimentos:edamames","n":"Edamames","d":"Fritos con sal, 200 g","p":"$80"},{"id":"alimentos:vegetales-tempura","n":"Vegetales tempura","d":"","p":"$90"},{"id":"alimentos:camarones-tempura","n":"Camarones tempura","d":"5 piezas","p":"$150"},{"id":"alimentos:boneless","n":"Boneless","d":"10 piezas, búfalo o BBQ","p":"$130"},{"id":"alimentos:papas-a-la-francesa","n":"Papas a la francesa","d":"200 g","p":"$75"}]},{"name":"Sashimi","note":"","items":[{"id":"alimentos:sashimi-de-atun","n":"Sashimi de atún","d":"","p":"$150"},{"id":"alimentos:sashimi-de-salmon","n":"Sashimi de salmón","d":"","p":"$150"},{"id":"alimentos:sashimi-mixto","n":"Sashimi mixto","d":"","p":"$150"}]},{"name":"Nigiris","note":"Por pieza","items":[{"id":"alimentos:nigiri-de-salmon","n":"Nigiri de salmón","d":"","p":"$40"},{"id":"alimentos:nigiri-de-atun","n":"Nigiri de atún","d":"","p":"$40"},{"id":"alimentos:nigiri-de-pulpo","n":"Nigiri de pulpo","d":"","p":"$40"},{"id":"alimentos:nigiri-de-camaron","n":"Nigiri de camarón","d":"","p":"$35"},{"id":"alimentos:nigiri-de-arrachera","n":"Nigiri de arrachera","d":"","p":"$35"},{"id":"alimentos:nigiri-de-aguacate","n":"Nigiri de aguacate","d":"","p":"$30"},{"id":"alimentos:paquete-de-3-nigiris","n":"Paquete de 3 nigiris","d":"Elige cualquiera, excepto pulpo","p":"$115"},{"id":"alimentos:paquete-de-6-nigiris","n":"Paquete de 6 nigiris","d":"Elige cualquiera, excepto pulpo","p":"$220"}]},{"name":"Onigiris","note":"2 piezas","items":[{"id":"alimentos:onigiri-de-queso-crema","n":"Onigiri de queso crema","d":"","p":"$90"},{"id":"alimentos:onigiri-de-camaron","n":"Onigiri de camarón","d":"","p":"$100"},{"id":"alimentos:onigiri-de-atun-spicy","n":"Onigiri de atún spicy","d":"","p":"$110"},{"id":"alimentos:onigiri-de-salmon-cream","n":"Onigiri de salmón cream","d":"","p":"$110"},{"id":"alimentos:onigiri-de-arrachera-hot","n":"Onigiri de arrachera hot","d":"","p":"$110"}]},{"name":"Kushiages","note":"3 piezas","items":[{"id":"alimentos:kushiage-de-camaron","n":"Kushiage de camarón","d":"","p":"$130"},{"id":"alimentos:kushiage-de-camaron-con-queso-crema","n":"Kushiage de camarón con queso crema","d":"","p":"$140"},{"id":"alimentos:kushiage-de-camaron-con-manchego","n":"Kushiage de camarón con manchego","d":"","p":"$150"},{"id":"alimentos:kushiage-de-queso-manchego","n":"Kushiage de queso manchego","d":"","p":"$130"},{"id":"alimentos:kushiage-de-platano","n":"Kushiage de plátano","d":"","p":"$90"},{"id":"alimentos:kushiage-de-platano-con-queso-crema","n":"Kushiage de plátano con queso crema","d":"","p":"$120"}]},{"name":"Yakimeshi","note":"Arroz frito","items":[{"id":"alimentos:yakimeshi-de-verduras","n":"Yakimeshi de verduras","d":"","p":"$70"},{"id":"alimentos:yakimeshi-de-pollo","n":"Yakimeshi de pollo","d":"","p":"$85"},{"id":"alimentos:yakimeshi-de-camaron","n":"Yakimeshi de camarón","d":"","p":"$110"},{"id":"alimentos:yakimeshi-de-arrachera","n":"Yakimeshi de arrachera","d":"","p":"$110"},{"id":"alimentos:yakimeshi-mixto","n":"Yakimeshi mixto","d":"","p":"$120"},{"id":"alimentos:yakimeshi-de-salmon","n":"Yakimeshi de salmón","d":"","p":"$130"},{"id":"alimentos:yakimeshi-de-pulpo","n":"Yakimeshi de pulpo","d":"","p":"$145"}]},{"name":"Sushi clásico","note":"","items":[{"id":"alimentos:philadelphia-roll","n":"Philadelphia Roll","d":"Dentro surimi, pepino y Philadelphia","p":"$110"},{"id":"alimentos:avocado-roll","n":"Avocado Roll","d":"Dentro surimi, Philadelphia y pepino. Fuera aguacate","p":"$120"},{"id":"alimentos:mango-roll","n":"Mango Roll","d":"Dentro surimi, Philadelphia y pepino. Fuera mango","p":"$120"},{"id":"alimentos:fresa-roll","n":"Fresa Roll","d":"Dentro surimi, Philadelphia y pepino. Fuera fresa","p":"$115"},{"id":"alimentos:pepino-roll","n":"Pepino Roll","d":"Dentro surimi, Philadelphia y aguacate. Fuera pepino","p":"$115"},{"id":"alimentos:camaron-roll","n":"Camarón Roll","d":"Dentro camarón, queso y pepino. Fuera ajonjolí negro","p":"$110"},{"id":"alimentos:veggie-roll","n":"Veggie Roll","d":"Dentro Philadelphia, aguacate, pepino, mango y zanahoria. Fuera aguacate","p":"$115"},{"id":"alimentos:tampico-maki","n":"Tampico Maki","d":"Dentro tampico. Fuera alga nori","p":"$110"},{"id":"alimentos:masu-maki","n":"Masu Maki","d":"Dentro salmón y aguacate. Fuera alga nori","p":"$120"}]},{"name":"Sushi elite","note":"","items":[{"id":"alimentos:kuro-tako-roll","n":"Kuro Tako Roll","d":"Dentro pulpo, aguacate y Philadelphia. Fuera pulpo, salsa de anguila y ajonjolí negro","p":"$135"},{"id":"alimentos:salmoncito-roll","n":"Salmoncito Roll","d":"Dentro surimi, Philadelphia, pepino y aguacate. Fuera salmón","p":"$135"},{"id":"alimentos:salmon-roll","n":"Salmón Roll","d":"Dentro salmón, Philadelphia y pepino. Fuera tampico y ajonjolí negro","p":"$130"},{"id":"alimentos:maguro-roll","n":"Maguro Roll","d":"Dentro aguacate, pepino y queso. Fuera atún fresco","p":"$135"},{"id":"alimentos:sashimi-roll","n":"Sashimi Roll","d":"Dentro queso crema, cebolla morada, aguacate y pepino. Fuera sashimi de atún bañado en salsa de soya, chile serrano y cebolla morada","p":"$135"},{"id":"alimentos:dragon-roll","n":"Dragon Roll","d":"Dentro camarón, aguacate, pepino y Philadelphia. Fuera mango, aguacate y salsa de anguila","p":"$125"},{"id":"alimentos:dragon-ball","n":"Dragon Ball","d":"Dentro Philadelphia, surimi, aguacate y mango. Fuera camarón","p":"$130"},{"id":"alimentos:rainbow-roll","n":"Rainbow Roll","d":"Dentro surimi, Philadelphia, pepino y aguacate. Fuera mango, aguacate, camarón, salmón, atún y salsa de anguila","p":"$135"},{"id":"alimentos:t-rex-roll","n":"T-Rex Roll","d":"Dentro manchego, Philadelphia y aguacate. Fuera arrachera y sriracha","p":"$125"},{"id":"alimentos:rock-roll","n":"Rock & Roll","d":"Dentro surimi, Philadelphia, pepino y aguacate. Fuera tampico y camarón tempura","p":"$125"},{"id":"alimentos:california-roll","n":"California Roll","d":"Dentro salmón, aguacate, pepino y Philadelphia. Fuera ajonjolí negro","p":"$125"},{"id":"alimentos:tukan-roll","n":"Tukan Roll","d":"Dentro camarón tempura, Philadelphia y aguacate. Fuera mango, kiwi y fresa","p":"$125"},{"id":"alimentos:cubanito-roll","n":"Cubanito Roll","d":"Dentro tampico, aguacate y surimi. Fuera plátano frito y manchego fundido","p":"$130"},{"id":"alimentos:tempura-roll","n":"Tempura Roll","d":"Dentro atún, Philadelphia, calabaza y zanahoria tempura. Fuera alga nori, anguila y ajonjolí","p":"$130"},{"id":"alimentos:geisha-roll","n":"Geisha Roll","d":"Sin arroz, envuelto en pepino: salmón, aguacate y Philadelphia con salsa de anguila","p":"$130"}]},{"name":"Sushi empanizado","note":"","items":[{"id":"alimentos:kraken-roll","n":"Kraken Roll","d":"Dentro pulpo, aguacate y Philadelphia","p":"$140"},{"id":"alimentos:kuro-empanizado","n":"Kuro Empanizado","d":"Dentro surimi, aguacate, pepino y Philadelphia","p":"$125"},{"id":"alimentos:ebi-roll","n":"Ebi Roll","d":"Dentro camarón, Philadelphia y pepino","p":"$135"},{"id":"alimentos:sake-roll","n":"Sake Roll","d":"Dentro salmón, aguacate y Philadelphia","p":"$140"},{"id":"alimentos:arrachera-roll","n":"Arrachera Roll","d":"Dentro arrachera, pepino, manchego y aguacate","p":"$135"},{"id":"alimentos:mar-y-tierra-roll","n":"Mar y Tierra Roll","d":"Dentro arrachera, camarón, aguacate y Philadelphia","p":"$150"},{"id":"alimentos:cielo-mar-y-tierra","n":"Cielo Mar y Tierra","d":"Dentro arrachera, pollo, camarón, aguacate y Philadelphia","p":"$135"},{"id":"alimentos:ondori-roll","n":"Ondori Roll","d":"Dentro pollo empanizado, Philadelphia, pepino y aguacate","p":"$125"},{"id":"alimentos:chicken-cheese-roll","n":"Chicken Cheese Roll","d":"Dentro pollo empanizado y manchego","p":"$120"},{"id":"alimentos:manchego-roll","n":"Manchego Roll","d":"Dentro chile toreado, manchego, aguacate y pepino","p":"$120"},{"id":"alimentos:kushiage-roll","n":"Kushiage Roll","d":"Dentro kushiage de camarón con manchego, aguacate y sriracha","p":"$130"}]},{"name":"Postres","note":"","items":[{"id":"alimentos:sugar-strawberry-roll","n":"Sugar Strawberry Roll","d":"Dentro queso y fresa. Fuera Nutella y lechera","p":"$120"},{"id":"alimentos:churrol","n":"Churrol","d":"Dentro ate de guayaba y queso crema. Fuera masa de churro con canela y azúcar","p":"$100"},{"id":"alimentos:helado-frito","n":"Helado frito","d":"","p":"$90"},{"id":"alimentos:oreos-tempura","n":"Oreos tempura","d":"","p":"$90"}]}]},{"id":"botellas","name":"Botellas","note":"","groups":[{"name":"Tequila y mezcal","note":"","items":[{"id":"botellas:dobel-diamante-1-75-l","n":"Dobel Diamante 1.75 L","d":"","p":"$3,000"},{"id":"botellas:dobel-diamante-700-ml","n":"Dobel Diamante 700 ml","d":"","p":"$1,400"},{"id":"botellas:1800-cristalino-700-ml","n":"1800 Cristalino 700 ml","d":"","p":"$1,500"},{"id":"botellas:centenario-cristalino-700-ml","n":"Centenario Cristalino 700 ml","d":"","p":"$1,000"},{"id":"botellas:don-julio-blanco-700-ml","n":"Don Julio Blanco 700 ml","d":"","p":"$1,100"},{"id":"botellas:jose-cuervo-especial-blanco-700-ml","n":"Jose Cuervo Especial Blanco 700 ml","d":"","p":"$750"},{"id":"botellas:gran-malo-tamarindo","n":"Gran Malo Tamarindo","d":"","p":"$850"},{"id":"botellas:400-conejos-700-ml","n":"400 Conejos 700 ml","d":"","p":"$1,200"}]},{"name":"Whisky","note":"","items":[{"id":"botellas:red-label-750-ml","n":"Red Label 750 ml","d":"","p":"$850"},{"id":"botellas:black-label-750-ml","n":"Black Label 750 ml","d":"","p":"$1,500"},{"id":"botellas:buchanan-s-12","n":"Buchanan’s 12","d":"","p":"$1,600"},{"id":"botellas:old-parr","n":"Old Parr","d":"","p":"$1,400"}]},{"name":"Ron","note":"","items":[{"id":"botellas:bacardi-blanco-700-ml","n":"Bacardí Blanco 700 ml","d":"","p":"$750"},{"id":"botellas:bacardi-blanco-980-ml","n":"Bacardí Blanco 980 ml","d":"","p":"$1,000"},{"id":"botellas:bacardi-anejo-980-ml","n":"Bacardí Añejo 980 ml","d":"","p":"$1,100"}]},{"name":"Ginebra, vodka y licores","note":"","items":[{"id":"botellas:tanqueray-london-dry-750-ml","n":"Tanqueray London Dry 750 ml","d":"","p":"$1,300"},{"id":"botellas:hpnotiq-700-ml","n":"Hpnotiq 700 ml","d":"","p":"$1,200"},{"id":"botellas:absolut-750-ml","n":"Absolut 750 ml","d":"","p":"$750"}]}]},{"id":"sin-alcohol","name":"Sin alcohol","note":"","groups":[{"name":"","note":"","items":[{"id":"sin-alcohol:fizz-de-jengibre","n":"Fizz de Jengibre","d":"Coulis de jengibre, menta, limón y ginger ale","p":"$59"},{"id":"sin-alcohol:pinada","n":"Piñada","d":"Jugo de piña, crema de coco, leche evaporada","p":"$59"},{"id":"sin-alcohol:bruma-jamaica","n":"Bruma Jamaica","d":"Jamaica, limón, sirope, mineral","p":"$39"},{"id":"sin-alcohol:mojito-frutos-rojos-fizz","n":"Mojito Frutos Rojos Fizz","d":"Frutos rojos, limón, sirope, Sprite, menta","p":"$49"},{"id":"sin-alcohol:limonada","n":"Limonada","d":"Jugo de limón, sirope, mineral","p":"$30"},{"id":"sin-alcohol:naranjada","n":"Naranjada","d":"Jugo de naranja, sirope, mineral","p":"$30"},{"id":"sin-alcohol:chocolate-martini","n":"Chocolate martini","d":"Cacao, leche, sirope","p":"$59"}]}]},{"id":"cerveza","name":"Cerveza","note":"Corona, Victoria o Pacífico, en michelada, chelada y cerveza sola.","groups":[{"name":"","note":"","items":[{"id":"cerveza:michelada-clasica-1-l","n":"Michelada Clásica 1 L","d":"","p":"$90"},{"id":"cerveza:michelada-clasica-420-ml","n":"Michelada Clásica 420 ml","d":"","p":"$45"},{"id":"cerveza:chelada-1-l","n":"Chelada 1 L","d":"","p":"$90"},{"id":"cerveza:chelada-420-ml","n":"Chelada 420 ml","d":"","p":"$45"},{"id":"cerveza:cerveza-sola-1-l","n":"Cerveza sola 1 L","d":"","p":"$90"},{"id":"cerveza:cerveza-sola-420-ml","n":"Cerveza sola 420 ml","d":"","p":"$45"},{"id":"cerveza:michelada-maracuya-480-ml","n":"Michelada Maracuyá 480 ml","d":"","p":"$55"},{"id":"cerveza:tarro-de-cerveza-360-ml","n":"Tarro de Cerveza 360 ml","d":"","p":"$37"}]}]},{"id":"shots","name":"Shots","note":"","groups":[{"name":"","note":"","items":[{"id":"shots:dobel-diamante","n":"Dobel Diamante","d":"","p":"$90"},{"id":"shots:centenario-cristalino","n":"Centenario Cristalino","d":"","p":"$70"},{"id":"shots:bacardi","n":"Bacardí","d":"","p":"$40"},{"id":"shots:jose-cuervo-especial","n":"Jose Cuervo Especial","d":"","p":"$40"},{"id":"shots:jose-cuervo-tradicional-r","n":"Jose Cuervo Tradicional R","d":"","p":"$60"},{"id":"shots:mezcal-400-conejos","n":"Mezcal 400 conejos","d":"","p":"$70"}]}]},{"id":"refrescos","name":"Refrescos","note":"","groups":[{"name":"","note":"","items":[{"id":"refrescos:coca-cola","n":"Coca Cola","d":"","p":"$30"},{"id":"refrescos:squirt","n":"Squirt","d":"","p":"$30"},{"id":"refrescos:agua-mineral","n":"Agua Mineral","d":"","p":"$25"},{"id":"refrescos:volt-blue","n":"Volt Blue","d":"","p":"$35"},{"id":"refrescos:jugo-1-l","n":"Jugo 1 L","d":"Manzana, naranja, arándano, piña","p":"$99"},{"id":"refrescos:agua-bonafont","n":"Agua Bonafont","d":"","p":"$20"}]}]}];
+const WA='https://wa.me/5215573351850',MAPS='https://maps.app.goo.gl/Dhfa1Wf4epbnMNTp8',IG='https://www.instagram.com/altosangeles_/';
+const IMG={noche:'images/terraza-noche.webp',atardecer:'images/terraza-atardecer.webp',dia:'images/terraza-dia.webp',coctel:'images/coctel-sushi.webp',sushi:'images/sushi-atardecer.webp',limonada:'images/limonada.webp',logo:'images/logo.jpg'};
+const PHOTO={cocteleria:[IMG.coctel,'50% 45%','Cóctel rojo y sushi sobre la mesa de la terraza de noche'],alimentos:[IMG.sushi,'50% 65%','Rollos de sushi sobre mármol al atardecer'],botellas:[IMG.noche,'50% 50%','Mesas de la terraza de Altos Ángeles de noche, con luces colgantes'],'sin-alcohol':[IMG.limonada,'50% 50%','Bebida con hielo, limón y menta'],cerveza:[IMG.dia,'50% 60%','Terraza de Altos Ángeles de día, con mesas y plantas'],shots:[IMG.atardecer,'50% 55%','Terraza de Altos Ángeles al atardecer, con plantas y vista a la ciudad'],refrescos:[IMG.limonada,'20% 70%','Vaso con hielo y limón']};
+const ITEM={},CATBY={};let TOTAL=0;
+MENU.forEach(c=>{CATBY[c.id]=c;c.groups.forEach(g=>g.items.forEach(i=>{ITEM[i.id]=i;TOTAL++}))});
+const allItems=c=>c.groups.flatMap(g=>g.items);
+const byName=(c,names)=>names.map(n=>allItems(CATBY[c]).find(i=>i.n===n)).filter(Boolean);
+const FEAT={
+ cocteleria:byName('cocteleria',['Pornstar Martini','Margarita Black','Meteorito Dorado','Pink Ángel','Aperol Spritz']),
+ alimentos:byName('alimentos',['Gyozas','Camarones tempura','Dragon Roll','Rainbow Roll','Mar y Tierra Roll','Sugar Strawberry Roll']),
+ botellas:byName('botellas',['Absolut 750 ml','Bacardí Blanco 980 ml','Don Julio Blanco 700 ml','Dobel Diamante 700 ml','Black Label 750 ml','Buchanan’s 12']),
+ 'sin-alcohol':allItems(CATBY['sin-alcohol']).slice(0,6),cerveza:allItems(CATBY.cerveza).slice(0,6),shots:allItems(CATBY.shots),refrescos:allItems(CATBY.refrescos)};
+const minP=c=>Math.min(...allItems(c).map(i=>+i.p.replace(/[$,]/g,'')));
+const fmt=n=>'$'+n.toLocaleString('en-US');
+const PAST=['Semáforo','Open Mind','Vice City','Tacones Altos','Incógnito','Ángeles en Blanco','Noche Mexicana'];
+const DADO=[['Estrella','Tu cuenta puede ser gratis, hasta $1,000.'],['Izquierda','Quien está a tu izquierda decide quién toma un shot.'],['Derecha','Quien está a tu derecha decide quién toma un shot.'],['Punto','Nadie gana. Nos vemos el próximo jueves.']];
+const DIAS=[['Jueves','jueves'],['Viernes','viernes'],['Sábado','sábado'],['Domingo','domingo'],['Hoy, sáb 5 dic: Simulacro Navideño','sábado 5 de diciembre (Simulacro Navideño)']];
+const PACKS={barra:'la barra ilimitada de 3 horas',paquetes:'los paquetes de coctelería, botellas y alimentos'};
+const MOODS=[['Sube a la terraza.','Los jueves, de 3:00 a 10:00 p.m., se tira el dado del Ángel de la Suerte.',IMG.dia,'Terraza de Altos Ángeles de día, con mesas y plantas'],['Atardece arriba.','Sushi y cócteles de autor, con vista a Progreso de Obregón.',IMG.atardecer,'Terraza de Altos Ángeles al atardecer, con plantas y vista a la ciudad'],['La noche sigue.','Hoy, sábado 5 de diciembre: Simulacro Navideño con DJ Blade, desde las 8 p.m.',IMG.noche,'Mesas de la terraza de Altos Ángeles de noche, con luces colgantes']];
+const ICON={sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',dusk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 18a7 7 0 0 1 14 0M12 5v3M4.9 9.9l1.4 1.4M19.1 9.9l-1.4 1.4M2 18h20M6 21.5h12"/></svg>',moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>',prev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',next:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'};
+let S={mood:0,type:'mesa',day:'jueves',n:4,name:'',date:'',pack:'',items:[]};
+try{const x=JSON.parse(sessionStorage.getItem('o11')||'null');if(x)S=Object.assign(S,x)}catch(e){}
+const V={e:0,m:0,p:0};
+const save=()=>{try{sessionStorage.setItem('o11',JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+function msg(type){
+  type=type||S.type;const n=S.n,p=n==1?'persona':'personas',who=S.name.trim()?` A nombre de ${S.name.trim()}.`:'';let m;
+  if(type=='jueves')m=`Hola, quiero apartar una mesa del jueves (Ángel de la Suerte) para ${n} ${p}.`;
+  else if(type=='posada')m=`Hola, quiero cotizar una posada o evento privado para ${n} ${p}. Fecha tentativa: ${S.date.trim()||'por definir'}.`+(S.pack?` Me interesa ${PACKS[S.pack]}.`:'');
+  else m=`Hola, quiero reservar una mesa para ${n} ${p} el ${S.day}.`;
+  m+=who;
+  if(S.items.length){const nm=S.items.map(id=>ITEM[id]&&ITEM[id].n).filter(Boolean);const sh=nm.slice(0,8).join(', ')+(nm.length>8?` y ${nm.length-8} más`:'');m+=` De la carta me interesa: ${sh}.`}
+  return m}
+
+const SVGP={wa:'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z',ig:'M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077'};
+/* recortes de las fotos reales para rellenar huecos de la carta: [foto, x, y, zoom] */
+const CROP={
+ copa:[IMG.coctel,'31%','60%',2],cactus:[IMG.coctel,'9%','38%',1.7],luces:[IMG.coctel,'80%','30%',1.9],rollos:[IMG.coctel,'72%','74%',2.1],palillos:[IMG.coctel,'28%','84%',2],
+ roll:[IMG.sushi,'32%','95%',1.7],hojas:[IMG.sushi,'82%','52%',1.5],mesa:[IMG.coctel,'50%','76%',1.3],terrazaA:[IMG.atardecer,'62%','55%',1.15],
+ menta:[IMG.limonada,'62%','42%',2.1],limon:[IMG.limonada,'58%','58%',1.8],limonada:[IMG.limonada,'50%','50%',1],
+ oro:[IMG.noche,'50%','30%',1.9],mesas:[IMG.noche,'45%','78%',1.35],rattan:[IMG.noche,'7%','36%',2.4],
+ palmera:[IMG.dia,'78%','42%',1.25],cupula:[IMG.atardecer,'88%','52%',2.2]
+};
+const rows=(items,add)=>items.map(i=>`<div class="mi"><span class="nm">${i.n}${i.d?`<small>${i.d}</small>`:''}</span><i></i><b>${i.p}</b>${add?`<button class="add" type="button" data-add="${i.id}" aria-pressed="${S.items.includes(i.id)}" aria-label="Anotar ${esc(i.n)} para mi reservación"></button>`:''}</div>`).join('');
+const groups=(c,add)=>c.groups.map(g=>`<div class="gb">${g.name?`<h4>${g.name}${g.note?`<small>${g.note}</small>`:''}</h4>`:''}${rows(g.items,add)}</div>`).join('');
+const pic=(id,cls)=>{const p=PHOTO[id];return `<img loading="lazy" decoding="async" src="${p[0]}" alt="${p[2]}" style="object-position:${p[1]}"${cls||''}>`};
+/* recorte decorativo de una foto real; se usa para rellenar huecos de la carta */
+const tile=(k,cls)=>{const c=CROP[k];return `<div class="tile${cls?' '+cls:''}" style="--x:${c[1]};--y:${c[2]};--s:${c[3]}"><img loading="lazy" decoding="async" src="${c[0]}" alt=""></div>`};
+const gblock=(g,extra)=>`<div class="gb">${g.name?`<h4>${g.name}${g.note?`<small>${g.note}</small>`:''}</h4>`:''}${rows(g.items,true)}${extra||''}</div>`;
+/* hueco que llena cada grupo: grupo -> recorte (la primera foto de cada categoría se queda también en celular) */
+const SLOT={cocteleria:{Vodka:['copa'],Mezcal:['cactus'],Whisky:['oro'],Ginebra:['menta'],'Licor 43':['cupula'],'Cocteles fuertes':['luces']},alimentos:{Sashimi:['mesa'],'Sushi clásico':['roll','rollos'],'Sushi empanizado':['palillos','hojas']}};
+const SIDE={'sin-alcohol':['limonada',false],cerveza:['palmera',true],shots:['rattan',true],refrescos:['limon',false]};
+const catBody=c=>{
+  if(SIDE[c.id]){const[k,left]=SIDE[c.id];return `<div class="sp${left?' l':''}"><div class="sp-l">${c.groups.map(g=>gblock(g)).join('')}</div>${tile(k)}</div>`}
+  if(c.id=='botellas'){const g=c.groups;return `<div class="bt"><div class="bt-l">${gblock(g[0])}${gblock(g[3])}</div><div class="bt-r"><div class="bt-ls">${gblock(g[1])}${gblock(g[2])}</div>${tile('mesas','k')}</div></div>`}
+  const sl=SLOT[c.id]||{};let first=true;
+  return `<div class="gg2">${c.groups.map(g=>{const k=sl[g.name];let t='';if(k){t=k.map((x,i)=>tile(x,first&&i==0?'k':'')).join('');first=false}return gblock(g,t)+(g.name=='Postres'?tile('terrazaA','w2'):'')}).join('')}</div>`;
+};
+const hdr=page=>`<header class="w hd"><a class="lg" href="#/inicio" aria-label="Altos Ángeles, inicio"><img src="${IMG.logo}" alt="" width="68" height="68"><span class="dsp">Altos Ángeles</span></a>
+<nav aria-label="Principal"><a href="#/menu"${page=='menu'?' aria-current="page"':''}>Menú</a><a href="#/inicio/eventos">Eventos</a><a href="#/inicio/jueves">Jueves</a><a href="#/inicio/posadas">Posadas</a><a href="#/trabaja"${page=='trabaja'?' aria-current="page"':''}>Trabaja con nosotros</a></nav>
+<a class="btn" href="#/inicio/reserva">Reservar</a></header>`;
+const hero=()=>{const m=S.mood,on=i=>m==i;return `<section class="w hero" aria-labelledby="h1"><h1 class="sr" id="h1">Altos Ángeles, rooftop en Progreso de Obregón</h1>
+<div><div class="mc-stack" aria-live="polite">${MOODS.map((x,i)=>`<div class="mc" data-i="${i}"${on(i)?' data-on':' aria-hidden="true"'}><p class="dsp">${x[0]}</p><p>${x[1]}</p></div>`).join('')}</div>
+<div class="tt" role="radiogroup" aria-label="¿A qué hora subes?" style="--i:${m}"><span class="tt-ind" aria-hidden="true"></span>${['sun|Tarde','dusk|Atardecer','moon|Noche'].map((x,i)=>{const[k,l]=x.split('|');return `<button type="button" role="radio" aria-checked="${on(i)}" tabindex="${on(i)?0:-1}" data-m="${i}">${ICON[k]}${l}</button>`}).join('')}</div>
+<div class="btns"><a class="btn" href="#/inicio/reserva">Reservar mesa</a><a class="btn ol" href="#/menu">Ver el menú</a></div></div>
+<div class="hph">${MOODS.map((x,i)=>`<img loading="lazy" decoding="async" src="${x[2]}" alt="${x[3]}" data-i="${i}"${on(i)?' data-on':''}>`).join('')}</div></section>`};
+/* ---------- eventos ---------- */
+const nextEv=()=>`<article class="nx" aria-labelledby="nxt"><div class="nx-st" aria-hidden="true"><span>Sáb</span><b>5</b><span>dic</span></div><div class="nx-mn"><span class="nx-tag">Hoy</span><h3 class="dsp" id="nxt">Simulacro Navideño</h3><p>Hoy, sábado 5 de diciembre. DJ Blade desde las 8 p.m. Las promociones valen llegando antes de las 9 p.m.</p><div class="btns"><button class="btn" type="button" data-pick="mesa|sábado 5 de diciembre (Simulacro Navideño)">Reservar para hoy</button></div></div></article>`;
+const pastHead=(ar,pz)=>`<div class="pst-h"><div><h3 class="dsp">Ya pasaron</h3></div>${pz?'<button class="btn ol" type="button" data-pause aria-pressed="false" style="min-height:44px;padding:8px 18px;font-size:15px">Pausar</button>':''}${ar?`<div class="pa-ar"><button type="button" data-scroll="-1" aria-label="Ver eventos anteriores">${ICON.prev}</button><button type="button" data-scroll="1" aria-label="Ver más eventos">${ICON.next}</button></div>`:''}</div>`;
+const pastVariants=[
+ ()=>`<div class="w">${pastHead(true)}<div class="pa"><div class="pa-t" tabindex="0" role="region" aria-label="Eventos que ya pasaron">${PAST.map(x=>`<div class="sb"><b>${x}</b><small>Ya pasó</small></div>`).join('')}</div></div></div>`,
+ ()=>`<div class="w">${pastHead(false)}<div class="pb">${PAST.map(x=>`<div><b>${x}</b><span class="st">Ya pasó</span></div>`).join('')}</div></div>`,
+ ()=>{const r=PAST.map(x=>`<span>${x}</span>`).join('');return `<div class="w">${pastHead(false,true)}</div><div class="pc" data-pcwrap><div class="pc-r">${r}${r}</div><div class="pc-r" aria-hidden="true">${r}${r}</div></div>`}];
+const evInner=v=>`<div class="w"><h2 class="dsp">Cada fin de semana tiene nombre.</h2>${nextEv()}</div>${pastVariants[v]().replace(/^<div class="w">/,'<div class="w" style="margin-top:0">')}`;
+/* ---------- menú: vista previa en inicio ---------- */
+const mhead=()=>`<div class="w mhead"><div><h2 class="dsp">Sushi, cócteles y botellas.</h2><p>Una muestra de la carta. Precios en pesos mexicanos.</p></div><a class="btn dkb" href="#/menu">Ver el menú completo</a></div>`;
+const ctaBand=()=>`<div class="m-cta"><div class="w"><div><h3 class="dsp">Hay ${TOTAL} productos en 7 categorías.</h3><p>Anota lo que quieres probar y va en tu mensaje de reservación.</p></div><a class="btn" href="#/menu">Ver el menú completo</a></div></div>`;
+const panel=(cls,cat,title,extra,rev)=>`<div class="m1-p ${cls}${rev?' rev':''}"><div class="pic">${pic(cat)}</div><div class="tx"><h3 class="dsp">${title}</h3>${rows(FEAT[cat])}${extra||''}<a class="lk" href="#/menu/${cat}" style="text-decoration-thickness:2px;text-underline-offset:5px">Ver toda la ${cat=='botellas'?'sección de botellas':cat=='alimentos'?'cocina':'coctelería'}</a></div></div>`;
+const menuVariants=[
+ ()=>`${mhead()}${panel('a','cocteleria','Cócteles de autor')}${panel('b','alimentos','Sushi y cocina','',true)}${panel('c','botellas','Botellas para la mesa','<p class="ft">Sin alcohol desde $30. También hay cerveza, shots y refrescos.</p>')}${ctaBand()}`,
+ ()=>`${mhead()}<div class="w" style="padding-bottom:clamp(56px,7vw,104px)"><div class="m2-tabs" role="tablist" aria-label="Categorías de la carta">${MENU.map((c,i)=>`<button type="button" class="chip" role="tab" id="t2-${c.id}" aria-controls="p2-${c.id}" aria-selected="${i==0}" aria-pressed="${i==0}" tabindex="${i==0?0:-1}" data-tab="${c.id}">${c.name}</button>`).join('')}</div>
+<div class="m2-body"><div class="m2-ph">${MENU.map((c,i)=>pic(c.id,i==0?' data-on':'').replace('<img','<img loading="lazy" decoding="async" data-t="'+c.id+'"')).join('')}</div><div>${MENU.map((c,i)=>`<div class="m2-pn" role="tabpanel" id="p2-${c.id}" aria-labelledby="t2-${c.id}" data-t="${c.id}"${i==0?' data-on':''}><h3 class="dsp">${c.name}</h3><p>${c.note||`${allItems(c).length} productos, desde ${fmt(minP(c))}.`}</p>${rows(FEAT[c.id])}<div class="btns"><a class="btn" href="#/menu/${c.id}">Ver toda la sección</a></div></div>`).join('')}</div></div></div>`,
+ ()=>`${mhead()}<div class="w" style="padding-bottom:clamp(56px,7vw,104px)"><div class="m3">${MENU.slice(0,7).map(c=>`<a href="#/menu/${c.id}">${pic(c.id)}<span class="nm">${c.name}</span><small>${allItems(c).length} productos, desde ${fmt(minP(c))}</small></a>`).join('').replace(/(<a href="#\/menu\/shots">)/,'$1')}<div class="cta"><span class="dsp">Mira todo lo que hay.</span><a class="btn dkb" href="#/menu">Ver el menú completo</a></div></div></div>`];
+const mpInner=v=>menuVariants[v]();
+/* ---------- dado ---------- */
+const dadoIcons=['<polygon points="STAR" fill="#173231"/>','<path d="M62 44H26M42 28L26 44l16 16" stroke="#F2EFE8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>','<path d="M26 44h36M46 28l16 16-16 16" stroke="#F2EFE8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>','<circle cx="44" cy="44" r="10" fill="#F2EFE8"/>'];
+const star=(()=>{const p=[];for(let i=0;i<10;i++){const a=(-90+36*i)*Math.PI/180,r=i%2?10:24;p.push((44+r*Math.cos(a)).toFixed(1)+','+(44+r*Math.sin(a)).toFixed(1))}return p.join(' ')})();
+const dadoHtml=()=>`<section class="dado" id="s-jueves"><div class="w"><div class="intro"><h2 class="dsp">Los jueves se decide con un dado.</h2><p>Consume desde $500 y pide el dado con tu cuenta, de 3:00 a 10:00 p.m. Un tiro por mesa. Si pasas de $1,000, pagas la diferencia. La propina no está incluida.</p><button class="btn" type="button" data-pick="jueves|jueves">Apartar mesa del jueves</button></div>
+<div class="dd">${DADO.map((d,i)=>`<div><svg viewBox="0 0 88 88" aria-hidden="true"><rect width="88" height="88" rx="22" fill="${i==0?'#E8837C':'#173231'}"/>${i==0?dadoIcons[0].replace('STAR',star).replace('#173231','#173231'):dadoIcons[i]}</svg><h3>${d[0]}</h3><p>${d[1]}</p></div>`).join('')}</div></div></section>`;
+/* ---------- posadas ---------- */
+const posFields=(id)=>`<div class="pf" data-posf><div class="fld"><label for="${id}n">Nombre o empresa</label><input class="f" id="${id}n" type="text" data-bind="name" autocomplete="organization"></div><div class="two"><div class="fld"><label for="${id}d">Fecha tentativa</label><input class="f" id="${id}d" type="text" data-bind="date" placeholder="Ej. 19 de diciembre"></div><div class="fld"><label for="${id}p">Número de personas</label><input class="f" id="${id}p" type="number" min="1" max="500" inputmode="numeric" data-bind="n"></div></div></div>`;
+const posSend=`<div><a class="btn dkb" data-possend href="${WA}">Cotizar por WhatsApp</a></div>`;
+const posCopy=`<p class="lead">Posadas y eventos privados: barra ilimitada de 3 horas o paquetes de coctelería, botellas y alimentos. 15% de descuento al reservar tu paquete. Facturamos.</p>`;
+const posVariants=[
+ ()=>`<div class="w"><div class="pcard p1"><div class="l"><h2 class="dsp">Cierra el año arriba.</h2>${posCopy}<div class="pf">${posFields('a').replace('<div class="pf" data-posf>','<div class="pf" data-posf style="gap:16px">')}${posSend}</div></div><div class="r"><img loading="lazy" decoding="async" src="${IMG.dia}" alt="Terraza de Altos Ángeles de día, con mesas y plantas" style="object-position:60% 50%"></div></div></div>`,
+ ()=>`<div class="w"><div class="p2"><img loading="lazy" decoding="async" src="${IMG.noche}" alt="Mesas de la terraza de Altos Ángeles de noche, con luces colgantes"><div><h2 class="dsp" style="max-width:9em">Cierra el año arriba.</h2>${posCopy.replace('class="lead"','class="lead"')}</div><div class="pcard"><div class="pf">${posFields('b')}${posSend}</div></div></div></div>`,
+ ()=>`<div class="w"><div class="pcard p3"><div class="top"><img loading="lazy" decoding="async" src="${IMG.atardecer}" alt="Terraza de Altos Ángeles al atardecer, con plantas y vista a la ciudad" style="object-position:50% 60%"></div><div class="bd"><div><h2 class="dsp">Cierra el año arriba.</h2>${posCopy}<span class="bdg">15% de descuento al reservar tu paquete</span></div><div class="pf"><div class="fld"><span class="lb" id="pkl">¿Qué te interesa?</span><div class="chs" role="group" aria-labelledby="pkl"><button type="button" class="chip" data-pack="barra" aria-pressed="${S.pack=='barra'}">Barra ilimitada de 3 horas</button><button type="button" class="chip" data-pack="paquetes" aria-pressed="${S.pack=='paquetes'}">Paquetes de coctelería, botellas y alimentos</button></div></div>${posFields('c').replace('<div class="pf" data-posf>','<div class="pf" data-posf>')}<p class="pv" data-posmsg aria-live="polite"></p>${posSend}</div></div></div></div>`];
+const posInner=v=>posVariants[v]();
+/* ---------- trabaja (sección en inicio) ---------- */
+const trabajaSec=()=>`<section class="tr" id="s-trabaja"><div class="w"><h2 class="dsp" style="max-width:12em">Trabaja en Altos Ángeles.</h2><p class="sub">Dos formas de sumarte: como mesera del equipo o como embajadora de los eventos. Solo mayores de 18 años.</p><div class="cg"><div class="card pk"><h3 class="dsp">Meseras</h3><p>Turnos de tarde y noche, con la vista del rooftop. Te enseñamos a vender; tú pones la actitud.</p><div class="kv"><b>$350 a $450 MXN</b>Base fija al día</div><div class="kv"><b>$250 a $700 MXN</b>Propina promedio al día</div><div class="kv"><b>Sin costo</b>Uniforme y capacitación</div><a class="btn dkb" href="#/trabaja/mesera">Aplicar como mesera</a></div>
+<div class="card gn"><h3 class="dsp">Embajadoras</h3><p>Un círculo cerrado para quienes disfrutan los eventos y saben convivir.</p><div class="kv"><b>20 lugares</b>Disponibles</div><div class="kv"><b>Cortesías y acceso prioritario</b>Lo que recibes</div><div class="kv"><b>Sin mínimo de eventos</b>Tiene prioridad quien asiste más</div><a class="btn" href="#/trabaja/embajadora">Aplicar como embajadora</a></div></div></div></section>`;
+/* ---------- reserva ---------- */
+const reservaSec=()=>`<section class="rs" id="s-reserva"><div class="w rs-g"><div><h2 class="dsp">Reserva tu mesa en tres toques.</h2><p class="lead">Elige, revisa el mensaje y se abre WhatsApp listo para enviar. Rooftop en Progreso de Obregón, jueves a domingo.</p>
+<form class="bld" id="bld" novalidate>
+<fieldset><legend><em>1</em>¿Qué quieres reservar?</legend><div class="chs" role="group" aria-label="Tipo de reservación"><button type="button" class="chip" data-type="mesa">Una mesa</button><button type="button" class="chip" data-type="jueves">Mesa del jueves (dado)</button><button type="button" class="chip" data-type="posada">Posada o evento privado</button></div></fieldset>
+<fieldset id="b-dia"><legend><em>2</em>¿Qué día?</legend><div class="chs" role="group" aria-label="Día">${DIAS.map(([a,b])=>`<button type="button" class="chip" data-day="${b}">${a}</button>`).join('')}</div></fieldset>
+<fieldset id="b-fecha" hidden><legend><em>2</em>¿Para cuándo?</legend><label class="sr" for="b-date">Fecha tentativa</label><input class="f" id="b-date" type="text" data-bind="date" placeholder="Fecha tentativa, por ejemplo 19 de diciembre" autocomplete="off"></fieldset>
+<fieldset><legend><em>3</em>¿Cuántas personas?</legend><div class="stp"><button type="button" id="b-menos" aria-label="Una persona menos">−</button><output id="b-n" aria-live="polite">4</output><button type="button" id="b-mas" aria-label="Una persona más">+</button></div></fieldset>
+<fieldset><legend><em>4</em>¿A nombre de quién?</legend><label class="sr" for="b-name">Nombre o empresa</label><input class="f" id="b-name" type="text" data-bind="name" placeholder="Nombre o empresa (opcional)" autocomplete="name"></fieldset>
+<div class="rv" id="b-selw"><div class="rvi"><fieldset id="b-sel"><legend><em>5</em>Lo que quieres probar</legend><div class="sel" id="b-sellist"></div></fieldset></div></div>
+<p class="note" id="b-note"></p></form></div>
+<div><div class="ph" role="group" aria-label="Vista previa del mensaje"><div class="ph-h"><img loading="lazy" decoding="async" src="${IMG.logo}" alt=""><div><b>Altos Ángeles</b><span>Reservaciones 55 7335 1850</span></div></div><div class="ph-b"><div class="bub" id="b-msg" aria-live="polite"></div></div><p class="hint">Así llegará tu mensaje. Puedes editarlo en WhatsApp.</p></div>
+<div style="display:flex;justify-content:center;margin-top:20px"><a class="btn" id="b-send" href="${WA}" style="min-height:56px;padding:14px 32px">Enviar por WhatsApp</a></div></div></div></section>`;
+/* ---------- footer ---------- */
+const footer=()=>`<footer class="fo"><div class="w"><div class="fx"><div><h3>Dónde</h3><p>Calle Ferrocarril Norte esq. Rodríguez Puebla #1, planta alta. Progreso de Obregón, Hidalgo. C.P. 42730.</p><p style="margin-top:16px"><a class="btn ol" href="${MAPS}">Cómo llegar</a></p></div><div><h3>Cuándo</h3><p>Jueves a domingo.</p><p style="margin-top:8px">Ángel de la Suerte: jueves de 3:00 a 10:00 p.m.</p></div><div><h3>Escríbenos</h3><div class="socs"><a class="soc-r" href="${WA}" target="_blank" rel="noopener" aria-label="WhatsApp, 55 7335 1850"><span class="soc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${SVGP.wa}"/></svg></span><span>55 7335 1850</span></a><a class="soc-r" href="${IG}" target="_blank" rel="noopener" aria-label="Instagram, @altosangeles_"><span class="soc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${SVGP.ig}"/></svg></span><span>@altosangeles_</span></a></div></div></div><p class="cp">© Altos Ángeles Rooftop. Solo mayores de 18 años. Consumo responsable.</p></div></footer>`;
+/* ---------- páginas ---------- */
+const homeHtml=()=>`<div class="band" data-mood="${S.mood}">${hdr('inicio')}${hero()}<section class="ev" id="s-eventos" data-ctx="e">${evInner(V.e)}</section></div><section id="s-carta" data-ctx="m" style="background:var(--c)">${mpInner(V.m)}</section>${dadoHtml()}<section class="pos" id="s-posadas" data-ctx="p">${posInner(V.p)}</section>${trabajaSec()}${reservaSec()}${footer()}`;
+const menuTitle=()=>`<div class="band" data-mood="${S.mood}">${hdr('menu')}<section class="w mt"><div><h1 class="dsp">La carta completa.</h1><p>Sushi, coctelería, botellas y más. Precios en pesos mexicanos.</p><p class="tip" style="margin-top:20px">Toca + junto a lo que quieras probar y se agrega al mensaje de tu reservación.</p></div><div class="pic">${pic('cocteleria')}</div></section></div>`;
+const chipsNav=(tabs)=>`<nav class="mnav" aria-label="Categorías de la carta"><div class="w">${MENU.map((c,i)=>tabs?`<button type="button" role="tab" id="mt-${c.id}" aria-selected="${i==0}" tabindex="${i==0?0:-1}" data-tab="${c.id}">${c.name}</button>`:`<a href="#/menu/${c.id}" data-nav="${c.id}">${c.name}</a>`).join('')}</div></nav>`;
+const menuFoot=()=>`<div class="mfoot"><div class="w"><div><h3 class="dsp">¿Listo para subir?</h3><p>${S.items.length?'Tu selección ya va en el mensaje.':'Anota lo que quieres probar y se agrega a tu mensaje.'}</p></div><a class="btn" href="#/inicio/reserva">Reservar mesa</a></div></div>`;
+const menuBodies=[
+ ()=>`${chipsNav(false)}${MENU.map((c,i)=>`<section class="cs ${'abc'[i%3]}" id="c-${c.id}"><div class="w"><div class="cs-h"><h2 class="dsp">${c.name}</h2>${c.note?`<p class="cnote" style="margin-top:12px">${c.note}</p>`:''}</div>${catBody(c)}</div></section>`).join('')}`,
+ ()=>`${chipsNav(true)}<div class="w m2p"><div class="stk"><div class="pic">${MENU.map((c,i)=>pic(c.id,i==0?' data-on':'').replace('<img','<img loading="lazy" decoding="async" data-t="'+c.id+'"')).join('')}</div></div><div>${MENU.map((c,i)=>`<div class="pn" role="tabpanel" data-t="${c.id}"${i==0?' data-on':''}><h2 class="dsp">${c.name}</h2>${c.note?`<p class="cnote">${c.note}</p>`:''}<div class="gg">${groups(c,true)}</div></div>`).join('')}</div></div>`,
+ ()=>`${chipsNav(false)}<div class="w m3p">${MENU.map((c,i)=>`<details class="t${i%4+1}" id="c-${c.id}"${i==0?' open':''}><summary class="im">${pic(c.id)}<span class="dsp">${c.name}</span><small>${allItems(c).length} productos, desde ${fmt(minP(c))}</small><i aria-hidden="true"></i></summary><div class="bd">${c.note?`<p class="cnote">${c.note}</p>`:''}${groups(c,true)}</div></details>`).join('')}</div>`];
+const menuHtml=()=>`${menuTitle()}<div data-ctx="m" id="s-menu">${menuBodies[V.m]()}</div>${menuFoot()}${footer()}`;
+const radio=(name,opts,def)=>opts.map((o,i)=>`<label class="rd"><input type="radio" name="${name}" value="${o}"${i==def?' checked':''}><span>${o}</span></label>`).join('');
+const fld=(id,label,attrs,hint)=>`<div class="fld"><label for="${id}">${label}</label><input class="f" id="${id}" ${attrs}>${hint?`<span class="hn">${hint}</span>`:''}</div>`;
+const ICK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2L18.5 8"/></svg>';
+const ILOCK='<svg class="lk2" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const ckl=a=>`<ul class="ck-l">${a.map(x=>`<li>${ICK}<span>${x}</span></li>`).join('')}</ul>`;
+const FAQ=[['¿Qué perfil buscan?','Buscamos chicas sociables, con buena vibra, presencia y actitud. No importa si no tienes experiencia previa; lo que importa es que disfrutes los eventos y sepas convivir.'],['¿Hay pago?','Dependiendo del perfil y la dinámica del evento, puede haber compensación. En algunos casos es solo invitación VIP con beneficios incluidos, pero también hay oportunidades pagadas.'],['¿Hay un mínimo de eventos a los que debo asistir?','No hay un mínimo obligatorio. Sin embargo, sí damos prioridad a quienes asisten con frecuencia.'],['¿Puedo invitar a amigas?','Claro que sí. Incluso lo valoramos mucho. Puedes invitar a tus amigas para que también se registren.'],['¿Qué tipo de eventos son?','Los eventos varían: pueden incluir DJs, música en vivo, dinámicas sociales o sesiones de fotos. Siempre en un ambiente tipo rooftop con buena vista, buena música y buena compañía.'],['¿Dónde se hacen los eventos?','En la terraza de Altos Ángeles, en Progreso de Obregón, Hidalgo. La dirección y el mapa están al final de esta página.']];
+const embMore=()=>`<div class="w emb-more"><div class="em-in"><div class="em-cols"><div><h3 class="dsp">¿Qué obtienes al formar parte?</h3>${ckl(['Bebidas de cortesía o regalos todos los fines','Acceso prioritario y gratuito a eventos exclusivos','Trato preferencial en reservaciones y ubicaciones','Dinámicas exclusivas solo para miembros del Círculo'])}</div><div><h3 class="dsp">¿Cómo participar?</h3>${ckl(['Asistiendo como invitada VIP','Compartiendo en redes sociales','Trayendo a tus amigas para ganar recompensas'])}</div></div>
+<p class="imp">${ILOCK}<span><b>Este círculo es cerrado.</b> Solo aceptamos perfiles que coincidan con el estilo y la vibra del lugar. Aplicar no garantiza el ingreso, pero si avanzas, te avisamos por WhatsApp.</span></p>
+<div class="faq"><h3 class="dsp">Preguntas frecuentes</h3>${FAQ.map(([q,a])=>`<details><summary>${q}<i aria-hidden="true"></i></summary><p>${a}</p></details>`).join('')}</div>
+<div><button class="btn" type="button" data-goto="e-form">Ir al formulario</button></div></div></div>`;
+const trabajaHtml=()=>`<div class="band" data-mood="${S.mood}">${hdr('trabaja')}<section class="w tp-h"><h1 class="dsp">Trabaja en Altos Ángeles.</h1><p>Dos formas de sumarte: como mesera del equipo o como embajadora de los eventos. Solo mayores de 18 años.</p><div class="chs"><a class="chip" href="#/trabaja/mesera" style="text-decoration:none">Soy mesera</a><a class="chip" href="#/trabaja/embajadora" style="text-decoration:none">Soy embajadora</a></div></section></div>
+<section class="tp a" id="tp-mesera"><div class="w tp-g"><div><h2 class="dsp">Meseras</h2><p class="lead">Turnos de tarde y noche, con la vista del rooftop. Te enseñamos a vender; tú pones la actitud.</p><div class="kv"><b>$350 a $450 MXN</b>Base fija al día</div><div class="kv"><b>$250 a $700 MXN</b>Propina promedio al día</div><div class="kv"><b>Sin costo</b>Uniforme y capacitación</div><p style="margin-top:22px;font-weight:600">Cómo es el proceso</p><ol class="steps"><li>Llenas el formulario y nos mandas tu Instagram y fotos.</li><li>Te citamos a un casting de 20 minutos.</li><li>Si quedas, haces un turno de prueba pagado.</li><li>Confirmamos tu lugar en máximo 48 horas.</li></ol></div>
+<div class="fcard"><form data-form="mesera" novalidate><div class="row2">${fld('m-nom','Nombre','type="text" name="Nombre" autocomplete="given-name" required')}${fld('m-ape','Apellido','type="text" name="Apellido" autocomplete="family-name" required')}${fld('m-edad','Edad','type="number" name="Edad" min="18" max="70" inputmode="numeric" required','Mínimo 18 años')}${fld('m-wa','WhatsApp','type="tel" name="WhatsApp" autocomplete="tel" inputmode="tel" placeholder="55 1234 5678" required')}${fld('m-ig','Instagram','type="text" name="Instagram" placeholder="@tuusuario" autocapitalize="none" autocorrect="off" spellcheck="false"')}${fld('m-ciu','Dónde vives','type="text" name="Vivo en" autocomplete="address-level2"')}</div>
+<fieldset><legend>¿Tienes experiencia en el puesto?</legend><div class="chs">${radio('Experiencia',['Sí, comprobable','Sí, pero informal','No, pero quiero aprender'],2)}</div></fieldset>
+<fieldset><legend>Días disponibles</legend><div class="chs">${radio('Días disponibles',['De miércoles a lunes','Solo viernes y sábados','Flexible, turnos completos'],0)}</div></fieldset>
+<fieldset><legend>Cuánto tiempo piensas quedarte</legend><div class="chs">${radio('Tiempo',['De tres a seis meses','Más de seis meses','Tiempo indefinido'],0)}</div></fieldset>
+<fieldset><legend>¿Tienes transporte seguro después del cierre?</legend><div class="chs">${radio('Transporte seguro',['Sí','No','Aún no, pero puedo coordinarme'],0)}</div></fieldset>
+<div class="fld"><label for="m-unica">¿Qué te haría única en Altos Ángeles?</label><textarea class="f" id="m-unica" name="Me haría única" rows="3"></textarea></div>
+<label class="up"><input type="file" accept="image/*" multiple data-files><b>Sube tres fotos tuyas</b><span class="hn" data-filesnote>De frente y con buena luz. Si prefieres, las mandas por el chat.</span></label>
+<label class="ck"><input type="checkbox" name="consent" required><span>Acepto que usen mis datos y fotos solo para el proceso de selección.</span></label>
+<p class="er" data-err role="alert"></p><div><button class="btn dkb" type="submit">Enviar solicitud por WhatsApp</button></div><div data-ok></div></form></div></div></section>
+<section class="tp b" id="tp-embajadora"><div class="w tp-g"><div><h2 class="dsp">Embajadoras</h2><p class="lead">Un círculo cerrado para quienes disfrutan los eventos y saben convivir. Hay 20 lugares disponibles.</p><div class="kv"><b>Cortesías y acceso prioritario</b>Lo que recibes</div><div class="kv"><b>Asistes, compartes e invitas</b>Cómo participas</div><div class="kv"><b>Sin mínimo de eventos</b>Tiene prioridad quien asiste más</div><p style="margin-top:20px">Aplicar no garantiza el ingreso. Si avanzas, te avisamos por WhatsApp.</p></div>
+<div class="fcard" id="e-form"><form data-form="embajadora" novalidate><div class="row2">${fld('e-nom','Nombre','type="text" name="Nombre" autocomplete="given-name" required')}${fld('e-ape','Apellido','type="text" name="Apellido" autocomplete="family-name" required')}${fld('e-edad','Edad','type="number" name="Edad" min="18" max="70" inputmode="numeric" required','Mínimo 18 años')}${fld('e-wa','WhatsApp','type="tel" name="WhatsApp" autocomplete="tel" inputmode="tel" placeholder="55 1234 5678" required')}${fld('e-ig','Instagram','type="text" name="Instagram" placeholder="@tuusuario" autocapitalize="none" autocorrect="off" spellcheck="false"')}${fld('e-ciu','Dónde vives','type="text" name="Vivo en" autocomplete="address-level2"')}</div>
+<div class="fld"><label for="e-mot">¿Qué te motiva a unirte?</label><textarea class="f" id="e-mot" name="Me motiva" rows="3"></textarea></div>
+<label class="up"><input type="file" accept="image/*" data-files><b>Sube una foto</b><span class="hn" data-filesnote>Opcional si tu Instagram es público.</span></label>
+<label class="ck"><input type="checkbox" name="consent" required><span>Acepto que usen mis datos solo para el proceso de selección.</span></label>
+<p class="er" data-err role="alert"></p><div><button class="btn dkb" type="submit">Enviar solicitud por WhatsApp</button></div><div data-ok></div></form></div></div>${embMore()}</section>${footer()}`;
+const app=document.getElementById('app');
+const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+let page='',lastCtx=null;
+/* ---------- sincronización de estado ---------- */
+function sync(){
+  save();
+  $$('[data-bind]').forEach(el=>{if(document.activeElement!==el)el.value=S[el.dataset.bind]===undefined?'':S[el.dataset.bind]});
+  const b=$('#bld');
+  if(b){
+    $$('#bld .chip').forEach(c=>{const on=c.dataset.type?c.dataset.type==S.type:(S.type=='mesa'&&c.dataset.day==S.day);c.setAttribute('aria-pressed',on)});
+    $('#b-dia').hidden=S.type!='mesa';$('#b-fecha').hidden=S.type!='posada';
+    $('#b-n').textContent=S.n;$('#b-menos').disabled=S.n<=1;$('#b-mas').disabled=S.n>=60;
+    $('#b-note').textContent={mesa:'Reservamos de jueves a domingo. Las promociones de cada noche valen llegando antes de las 9 p.m.',jueves:'Consume desde $500 y pide el dado con tu cuenta, de 3:00 a 10:00 p.m. Un tiro por mesa. Si pasas de $1,000, pagas la diferencia.',posada:'Barra ilimitada de 3 horas o paquetes de coctelería, botellas y alimentos. 15% de descuento al reservar tu paquete. Facturamos.'}[S.type];
+    const m=msg();$('#b-msg').textContent=m;$('#b-send').href=WA+'?text='+encodeURIComponent(m);
+    const sl=$('#b-sellist');$('#b-selw').toggleAttribute('data-open',S.items.length>0);
+    sl.innerHTML=S.items.map(id=>ITEM[id]?`<button type="button" data-rm="${id}" aria-label="Quitar ${esc(ITEM[id].n)}">${ITEM[id].n}</button>`:'').join('');
+  }
+  const pm=msg('posada');
+  $$('[data-possend]').forEach(a=>a.href=WA+'?text='+encodeURIComponent(pm));
+  $$('[data-posmsg]').forEach(p=>p.textContent=pm);
+  $$('[data-pack]').forEach(c=>c.setAttribute('aria-pressed',S.pack==c.dataset.pack));
+  $$('[data-add]').forEach(btn=>btn.setAttribute('aria-pressed',S.items.includes(btn.dataset.add)));
+  const pill=$('#pill');pill.hidden=!S.items.length;$('#pill-n').textContent=S.items.length;
+}
+const tc=document.querySelector('meta[name="theme-color"]');
+function tint(){ /* la barra del navegador toma el color de arriba de la página */
+  const el=app.firstElementChild;if(!el||!tc)return;
+  const st=getComputedStyle(el);let c=st.getPropertyValue('--bg').trim()||st.backgroundColor;
+  if(!c||c=='transparent'||/rgba\(.*,\s*0\)$/.test(c))c='#F2EFE8';
+  tc.content=c;
+}
+function setMood(m){
+  S.mood=m;
+  $$('.band').forEach(b=>b.dataset.mood=m);
+  $$('.mc').forEach((el,i)=>{el.toggleAttribute('data-on',i==m);i==m?el.removeAttribute('aria-hidden'):el.setAttribute('aria-hidden','true')});
+  $$('.hph img').forEach((el,i)=>el.toggleAttribute('data-on',i==m));
+  $$('.tt').forEach(t=>{t.style.setProperty('--i',m);$$('button',t).forEach((bt,i)=>{bt.setAttribute('aria-checked',i==m);bt.tabIndex=i==m?0:-1})});
+  save();tint();
+}
+/* ---------- ruteo ---------- */
+function parse(){const h=(location.hash||'#/inicio').replace(/^#\/?/,'').split('/');return{page:h[0]||'inicio',sub:h[1]||''}}
+function render(p){
+  app.innerHTML=p=='menu'?menuHtml():p=='trabaja'?trabajaHtml():homeHtml();
+  page=p;
+  document.title={inicio:'Altos Ángeles | Rooftop en Progreso de Obregón',menu:'La carta | Altos Ángeles',trabaja:'Trabaja con nosotros | Altos Ángeles'}[p];
+  sync();tint();
+}
+function scrollTo(sub,p){
+  if(!sub){window.scrollTo({top:0,behavior:'instant'});return}
+  if(p=='menu'&&V.m==1){selectTab(sub);window.scrollTo({top:0,behavior:'instant'});return}
+  const el=document.getElementById(p=='menu'?'c-'+sub:p=='trabaja'?'tp-'+sub:'s-'+sub);
+  if(el){if(el.tagName=='DETAILS')el.open=true;el.scrollIntoView({behavior:reduce()?'auto':'smooth',block:'start'})}
+}
+function route(){
+  const r=parse();
+  if(r.page!=page){render(r.page);window.scrollTo({top:0,behavior:'instant'});if(r.sub)requestAnimationFrame(()=>scrollTo(r.sub,r.page))}
+  else scrollTo(r.sub,r.page);
+}
+addEventListener('hashchange',route);
+/* ---------- pestañas (M2) ---------- */
+function selectTab(id){
+  $$('[data-tab]').forEach(t=>{const on=t.dataset.tab==id;t.setAttribute('aria-selected',on);if(t.classList.contains('chip'))t.setAttribute('aria-pressed',on);t.tabIndex=on?0:-1});
+  $$('[data-t]').forEach(el=>el.toggleAttribute('data-on',el.dataset.t==id));
+}
+/* ---------- eventos delegados ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-m],[data-pick],[data-type],[data-day],#b-menos,#b-mas,[data-add],[data-rm],[data-pack],[data-tab],[data-scroll],[data-pause],[data-goto]');
+  if(!t)return;
+  if(t.dataset.goto){const el=document.getElementById(t.dataset.goto);if(el){el.scrollIntoView({behavior:reduce()?'auto':'smooth',block:'start'});const f=el.querySelector('input');if(f)setTimeout(()=>f.focus({preventScroll:true}),reduce()?0:450)}return}
+  if(t.dataset.m!==undefined){setMood(+t.dataset.m);return}
+  if(t.dataset.pick){const[a,b]=t.dataset.pick.split('|');S.type=a;if(a=='mesa'&&b)S.day=b;sync();location.hash='#/inicio/reserva';if(parse().page=='inicio')scrollTo('reserva','inicio');return}
+  if(t.dataset.type){S.type=t.dataset.type;sync();return}
+  if(t.dataset.day){S.type='mesa';S.day=t.dataset.day;sync();return}
+  if(t.id=='b-menos'){S.n=Math.max(1,S.n-1);sync();return}
+  if(t.id=='b-mas'){S.n=Math.min(60,S.n+1);sync();return}
+  if(t.dataset.add){const id=t.dataset.add,i=S.items.indexOf(id);i<0?S.items.push(id):S.items.splice(i,1);sync();return}
+  if(t.dataset.rm){S.items=S.items.filter(x=>x!=t.dataset.rm);sync();return}
+  if(t.dataset.pack){S.type='posada';S.pack=S.pack==t.dataset.pack?'':t.dataset.pack;sync();return}
+  if(t.dataset.tab&&t.tagName=='BUTTON'){selectTab(t.dataset.tab);return}
+  if(t.dataset.scroll){const s=$('.pa-t',t.closest('.w')||document);if(s)s.scrollBy({left:t.dataset.scroll*Math.min(s.clientWidth*.8,560),behavior:reduce()?'auto':'smooth'});return}
+  if(t.dataset.pause!==undefined){const pc=$('.pc'),on=pc.toggleAttribute('data-pause');t.setAttribute('aria-pressed',on);t.textContent=on?'Reanudar':'Pausar';return}
+});
+document.addEventListener('input',e=>{
+  const el=e.target;
+  if(el.dataset&&el.dataset.bind){
+    const k=el.dataset.bind;
+    if(k=='n'){const v=parseInt(el.value,10);S.n=isNaN(v)?S.n:Math.max(1,Math.min(500,v))}else S[k]=el.value;
+    if(el.closest('[data-posf]'))S.type='posada';
+    sync();
+  }
+  if(el.matches&&el.matches('[data-files]')){const n=el.files.length,note=el.closest('.up').querySelector('[data-filesnote]');if(note)note.textContent=n?(n==1?'1 foto elegida.':n+' fotos elegidas.')+' Las mandamos por el chat si no se adjuntan.':note.textContent}
+});
+document.addEventListener('keydown',e=>{
+  const r=e.target.closest&&e.target.closest('[role="tablist"],.tt');
+  if(r&&(e.key=='ArrowRight'||e.key=='ArrowLeft')){
+    const bts=$$('button',r),i=bts.indexOf(document.activeElement);if(i<0)return;
+    const j=(i+(e.key=='ArrowRight'?1:-1)+bts.length)%bts.length;bts[j].focus();bts[j].click();e.preventDefault();e.stopPropagation();
+  }
+},true);
+document.addEventListener('submit',e=>{
+  const f=e.target.closest('form[data-form]');if(f){e.preventDefault();sendJob(f);return}
+  if(e.target.id=='bld')e.preventDefault();
+});
+function sendJob(f){
+  const role=f.dataset.form,err=$('[data-err]',f),ok=$('[data-ok]',f),g=n=>(f.elements[n]&&f.elements[n].value||'').trim();
+  const edad=parseInt(g('Edad'),10),wa=g('WhatsApp').replace(/\D/g,'');
+  ok.innerHTML='';
+  let m='';
+  if(!g('Nombre')||!g('Apellido'))m='Escribe tu nombre y apellido.';
+  else if(isNaN(edad)||edad<18)m='Debes tener 18 años o más para aplicar.';
+  else if(wa.length<10)m='Escribe tu WhatsApp con 10 dígitos.';
+  else if(!f.elements.consent.checked)m='Acepta el uso de tus datos para continuar.';
+  err.textContent=m;if(m){const bad=m.startsWith('Escribe tu n')?'Nombre':m.startsWith('Debes')?'Edad':m.startsWith('Escribe tu W')?'WhatsApp':'consent';f.elements[bad].focus();return}
+  const lines=[`Hola, quiero aplicar como ${role=='mesera'?'mesera':'embajadora'} en Altos Ángeles.`,`Nombre: ${g('Nombre')} ${g('Apellido')}`,`Edad: ${edad}`,`WhatsApp: ${g('WhatsApp')}`];
+  ['Instagram','Vivo en'].forEach(k=>{if(g(k))lines.push(`${k}: ${g(k)}`)});
+  if(role=='mesera'){['Experiencia','Días disponibles','Tiempo','Transporte seguro'].forEach(k=>{const c=f.querySelector(`input[name="${k}"]:checked`);if(c)lines.push(`${k=='Tiempo'?'Tiempo que pienso quedarme':k}: ${c.value}`)});if(g('Me haría única'))lines.push(`Qué me haría única: ${g('Me haría única')}`)}
+  else if(g('Me motiva'))lines.push(`Qué me motiva: ${g('Me motiva')}`);
+  lines.push('Mis fotos las mando por este chat.');
+  const url=WA+'?text='+encodeURIComponent(lines.join('\n'));
+  ok.innerHTML=`<p class="okb">Abrimos WhatsApp con tu solicitud. Si no se abrió, <a href="${url}" target="_blank" rel="noopener">tócalo aquí</a>.</p>`;
+  window.open(url,'_blank','noopener');
+}
+/* ---------- arranque ---------- */
+render(parse().page);
+requestAnimationFrame(()=>{const r=parse();if(r.sub)scrollTo(r.sub,r.page)});
+
+</script>
+</body>
+</html>
